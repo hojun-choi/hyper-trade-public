@@ -1,0 +1,209 @@
+{
+  "node": "v26.12.1",
+  "platform": "linux",
+  "arch": "x64",
+  "warmups": 8,
+  "samples": 51,
+  "results": [
+    {
+      "size": 100,
+      "kind": "linear",
+      "branchPoints": 0,
+      "maxChoices": 1,
+      "expected": "ordered",
+      "passed": 51,
+      "p50Ms": 0.0405,
+      "p95Ms": 0.1327
+    },
+    {
+      "size": 100,
+      "kind": "unique",
+      "branchPoints": 33,
+      "maxChoices": 2,
+      "expected": "ordered",
+      "passed": 51,
+      "p50Ms": 0.0251,
+      "p95Ms": 0.0917
+    },
+    {
+      "size": 100,
+      "kind": "ambiguous",
+      "branchPoints": 1,
+      "maxChoices": 50,
+      "expected": "hold",
+      "passed": 51,
+      "p50Ms": 0.0129,
+      "p95Ms": 0.0228
+    },
+    {
+      "size": 100,
+      "kind": "disconnected",
+      "branchPoints": 0,
+      "maxChoices": 1,
+      "expected": "hold",
+      "passed": 51,
+      "p50Ms": 0.011,
+      "p95Ms": 0.074
+    },
+    {
+      "size": 1000,
+      "kind": "linear",
+      "branchPoints": 0,
+      "maxChoices": 1,
+      "expected": "ordered",
+      "passed": 51,
+      "p50Ms": 0.1307,
+      "p95Ms": 0.2119
+    },
+    {
+      "size": 1000,
+      "kind": "unique",
+      "branchPoints": 333,
+      "maxChoices": 2,
+      "expected": "ordered",
+      "passed": 51,
+      "p50Ms": 0.1296,
+      "p95Ms": 0.3865
+    },
+    {
+      "size": 1000,
+      "kind": "ambiguous",
+      "branchPoints": 1,
+      "maxChoices": 500,
+      "expected": "hold",
+      "passed": 51,
+      "p50Ms": 0.1202,
+      "p95Ms": 0.2017
+    },
+    {
+      "size": 1000,
+      "kind": "disconnected",
+      "branchPoints": 0,
+      "maxChoices": 1,
+      "expected": "hold",
+      "passed": 51,
+      "p50Ms": 0.1062,
+      "p95Ms": 0.206
+    },
+    {
+      "size": 5000,
+      "kind": "linear",
+      "branchPoints": 0,
+      "maxChoices": 1,
+      "expected": "ordered",
+      "passed": 51,
+      "p50Ms": 0.7194,
+      "p95Ms": 1.6759
+    },
+    {
+      "size": 5000,
+      "kind": "unique",
+      "branchPoints": 1666,
+      "maxChoices": 2,
+      "expected": "ordered",
+      "passed": 51,
+      "p50Ms": 0.8389,
+      "p95Ms": 0.9986
+    },
+    {
+      "size": 5000,
+      "kind": "ambiguous",
+      "branchPoints": 1,
+      "maxChoices": 2500,
+      "expected": "hold",
+      "passed": 51,
+      "p50Ms": 0.7145,
+      "p95Ms": 0.8981
+    },
+    {
+      "size": 5000,
+      "kind": "disconnected",
+      "branchPoints": 0,
+      "maxChoices": 1,
+      "expected": "hold",
+      "passed": 51,
+      "p50Ms": 0.8248,
+      "p95Ms": 1.883
+    },
+    {
+      "size": 10000,
+      "kind": "linear",
+      "branchPoints": 0,
+      "maxChoices": 1,
+      "expected": "ordered",
+      "passed": 51,
+      "p50Ms": 1.7577,
+      "p95Ms": 2.3846
+    },
+    {
+      "size": 10000,
+      "kind": "unique",
+      "branchPoints": 3333,
+      "maxChoices": 2,
+      "expected": "ordered",
+      "passed": 51,
+      "p50Ms": 1.8181,
+      "p95Ms": 2.4841
+    },
+    {
+      "size": 10000,
+      "kind": "ambiguous",
+      "branchPoints": 1,
+      "maxChoices": 5000,
+      "expected": "hold",
+      "passed": 51,
+      "p50Ms": 1.563,
+      "p95Ms": 2.1044
+    },
+    {
+      "size": 10000,
+      "kind": "disconnected",
+      "branchPoints": 0,
+      "maxChoices": 1,
+      "expected": "hold",
+      "passed": 51,
+      "p50Ms": 1.639,
+      "p95Ms": 2.8446
+    },
+    {
+      "size": 10000,
+      "kind": "unique",
+      "branchPoints": 1,
+      "maxChoices": 2,
+      "expected": "ordered",
+      "passed": 51,
+      "p50Ms": 2.2436,
+      "p95Ms": 2.9202
+    },
+    {
+      "size": 10000,
+      "kind": "unique",
+      "branchPoints": 10,
+      "maxChoices": 2,
+      "expected": "ordered",
+      "passed": 51,
+      "p50Ms": 2.4289,
+      "p95Ms": 3.0517
+    },
+    {
+      "size": 10000,
+      "kind": "unique",
+      "branchPoints": 100,
+      "maxChoices": 2,
+      "expected": "ordered",
+      "passed": 51,
+      "p50Ms": 2.2104,
+      "p95Ms": 3.1452
+    },
+    {
+      "size": 10000,
+      "kind": "unique",
+      "branchPoints": 1000,
+      "maxChoices": 2,
+      "expected": "ordered",
+      "passed": 51,
+      "p50Ms": 2.0968,
+      "p95Ms": 2.8216
+    }
+  ]
+}

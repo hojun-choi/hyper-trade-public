@@ -1,0 +1,71 @@
+{
+  "description": "같은 합성 체결을 두 릴리스 이미지의 통계 함수에 입력한 격리 시험",
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "before": [
+    {
+      "size": 100,
+      "branchPoints": 33,
+      "correct": 0,
+      "held": 6,
+      "unexpected": 0
+    },
+    {
+      "size": 1000,
+      "branchPoints": 333,
+      "correct": 0,
+      "held": 6,
+      "unexpected": 0
+    },
+    {
+      "size": 5000,
+      "branchPoints": 1666,
+      "correct": 0,
+      "held": 6,
+      "unexpected": 0
+    },
+    {
+      "size": 10000,
+      "branchPoints": 3333,
+      "correct": 0,
+      "held": 6,
+      "unexpected": 0
+    }
+  ],
+  "after": [
+    {
+      "size": 100,
+      "branchPoints": 33,
+      "correct": 6,
+      "held": 0,
+      "unexpected": 0
+    },
+    {
+      "size": 1000,
+      "branchPoints": 333,
+      "correct": 6,
+      "held": 0,
+      "unexpected": 0
+    },
+    {
+      "size": 5000,
+      "branchPoints": 1666,
+      "correct": 6,
+      "held": 0,
+      "unexpected": 0
+    },
+    {
+      "size": 10000,
+      "branchPoints": 3333,
+      "correct": 6,
+      "held": 0,
+      "unexpected": 0
+    }
+  ]
+}

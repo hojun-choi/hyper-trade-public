@@ -1,0 +1,34 @@
+[
+  {
+    "input": 24000,
+    "before": {
+      "requests": 13,
+      "rows": 24012,
+      "weight": 1461,
+      "retained": 10000
+    },
+    "after": {
+      "requests": 7,
+      "rows": 10007,
+      "weight": 644,
+      "retained": 10000
+    },
+    "sameStats": true
+  },
+  {
+    "input": 200000,
+    "before": {
+      "requests": 101,
+      "rows": 200100,
+      "weight": 12025,
+      "retained": 10000
+    },
+    "after": {
+      "requests": 7,
+      "rows": 10012,
+      "weight": 644,
+      "retained": 10000
+    },
+    "sameStats": true
+  }
+]
