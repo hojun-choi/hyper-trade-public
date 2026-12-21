@@ -2,6 +2,8 @@
 
 [![Verify](https://github.com/hojun-choi/hyper-trade-public/actions/workflows/verify.yml/badge.svg)](https://github.com/hojun-choi/hyper-trade-public/actions/workflows/verify.yml)
 
+![Hyper-trade 운영 콘솔 시연 · 모의 데이터로 지갑 선정부터 계좌별 주문과 정산까지](assets/animations/walkthrough.gif)
+
 Hyperliquid 지갑의 체결을 추적해 계좌 규모에 맞춰 Coinone 현물과 Binance 선물에 주문을 내는 카피트레이딩 엔진.
 
 <table>
@@ -31,14 +33,7 @@ Hyperliquid 지갑의 체결을 추적해 계좌 규모에 맞춰 Coinone 현물
 
 ![공개 체결을 지갑 분석과 실시간 주문으로 나누고 체결 결과를 장부에 반영하는 구조](assets/diagrams/architecture.svg)
 
-<details>
-<summary>운영 콘솔 시연 · 모의 데이터, 19초</summary>
-
-![지갑 선정부터 계좌별 주문과 정산까지](assets/animations/walkthrough.gif)
-
-[화면 9장 크게 보기](docs/console.md)
-
-</details>
+[운영 콘솔 화면 9장 크게 보기](docs/console.md)
 
 ## Key Engineering
 
