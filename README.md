@@ -1,73 +1,84 @@
 # Hyper-trade
 
-Hyperliquid에서 지갑별 체결을 수집하고, 선정한 지갑의 포지션 변화를 Coinone 현물과 Binance 선물 주문으로 연결하는 백엔드입니다.
+[![Verify](https://github.com/hojun-choi/hyper-trade-public/actions/workflows/verify.yml/badge.svg)](https://github.com/hojun-choi/hyper-trade-public/actions/workflows/verify.yml)
 
-**1인 설계·개발·운영**　2026.11 – 2026.12　·　Node.js (ESM)　·　PostgreSQL　·　Docker　·　WebSocket
+Hyperliquid 지갑의 체결을 추적해 계좌 규모에 맞춰 Coinone 현물과 Binance 선물에 주문을 내는 카피트레이딩 엔진.
 
-[시스템 구조와 주문 처리](docs/architecture.md) · [ERD](docs/erd.md) · [웹 콘솔 시연](docs/console.md) · [테스트와 운영 관측](docs/testing-and-operation.md)
+<table>
+  <tr>
+    <td><strong>Period</strong></td>
+    <td>2026.11 – 2026.12 · 1인 설계·개발·운영</td>
+  </tr>
+  <tr>
+    <td><strong>Stack</strong></td>
+    <td>Go, PostgreSQL, WebSocket, Docker, Linux</td>
+  </tr>
+  <tr>
+    <td><strong>Public Scope</strong></td>
+    <td>Go 구현 발췌·독립 실행 예제, SQL 검증, 격리 실험 결과 공개 (지갑 선정 산식·실계좌 연동 비공개)</td>
+  </tr>
+  <tr>
+    <td><strong>Documents</strong></td>
+    <td><a href="docs/architecture.md">Architecture</a> · <a href="docs/console.md">Console</a> · <a href="benchmarks/README.md">Benchmarks</a></td>
+  </tr>
+</table>
 
-## 주요 개선과 검증 결과
+## Overview
 
-| 문제 | 변경 | 확인한 결과 |
-|---|---|---|
-| [추적 지갑 선정](docs/db-optimization.md) | SQL에서 코인·방향별 순위를 계산하고 필요한 행만 반환 | 지갑 10만 개 격리 시험에서 **7.37–7.58초 → 0.746–0.771초** |
-| [신규 지갑의 첫 이력 조회](docs/history-api-optimization.md) | 최신 체결부터 읽고 필요한 만큼 과거로 확장 | 합성 체결 24,000건에서 **13회 → 7회**, 계산 결과 동일 |
-| [동일 시각 체결 순서 복원](docs/order-stress.md) | 모든 체결을 한 번씩 사용하는 경로가 하나인지 검증 | 분기 사례 24개를 이전 버전은 모두 보류, 변경 후 **24개 모두 정확히 집계** |
+원천 지갑과 내 계좌의 자산 규모가 다르면 단순 주문 복사만으로는 포지션이 맞지 않는다. 비율을 줄이다 거래소 최소 주문 금액에 걸리거나, 보낸 주문이 일부만 체결되면서 이격이 쌓이기 때문이다.
 
-### 1. 후보 67만 행을 Node.js에서 정렬하던 비용
+이를 추적하기 위해 **원천 체결 · 계좌 주문과 체결 · 누적 Delta**를 별도 장부로 분리해, 내 주문에 반영한 수량과 아직 남은 수량을 구분해 기록한다.
 
-![풀별 순위를 DB에서 계산해 선정 시간을 약 7.5초에서 0.77초로 줄인 비교](assets/topics/selection.png)
+![공개 체결을 지갑 분석과 실시간 주문으로 나누고 체결 결과를 장부에 반영하는 구조](assets/diagrams/architecture.svg)
 
-순위 밖으로 밀린 지갑도 기존 거래를 관리 중일 수 있습니다. 상위 25개와 기존 추적·관리 대상을 함께 읽고, 변경할 행만 잠급니다.
+<details>
+<summary>운영 콘솔 시연 · 모의 데이터, 19초</summary>
 
-[설계와 측정 범위](docs/db-optimization.md) · [선정 SQL](sql/selection.sql) · [잠금과 갱신 SQL](sql/activity.sql) · [PostgreSQL 검증](tests/checks.sql)
+![지갑 선정부터 계좌별 주문과 정산까지](assets/animations/walkthrough.gif)
 
-### 2. 최근 1만 건을 계산하려고 과거 전체를 읽던 비용
+[화면 9장 크게 보기](docs/console.md)
 
-![합성 체결 24,000건에서 요청 13회가 7회로 줄고 가중치가 1,461에서 644로 감소](assets/topics/history.gif)
+</details>
 
-최초 조회는 최신 2,000건의 시간 분포를 이용합니다. 이미 저장된 지갑은 마지막으로 확인한 구간부터 이어 읽습니다. 페이지 경계에서 1ms를 겹치고 중복을 제거합니다.
+## Key Engineering
 
-[페이지 경계와 실험 조건](docs/history-api-optimization.md) · [수집 코드](src/history/recent-history.mjs) · [벤치마크](benchmarks/history.mjs) · [결과 JSON](benchmarks/results/history.json)
+### 1. 체결 수신과 주문 전송
 
-## 실패해도 통계와 주문을 지키는 방법
+- **문제** — 공개 체결이 몰릴 때 이력 수집과 DB 쓰기까지 기다리면 주문 전송도 지연
+- **설계** — [수신 큐](examples/stream/queue.go)와 주문 처리 분리. 메모리에서 주문 판단, 로컬 저널 기록 후 PostgreSQL에 비동기 반영
+- **검증** — 5초간 배경 체결 5만 건 주입. 추적 신호 전송부터 Coinone 모의 서버 주문 수신까지 **p50 4.57ms · p99 7.47ms** (100/100건 일치) · [순간 폭주와 비교](docs/performance.md)
 
-### 3. 같은 밀리초에 체결이 몰리면 어떤 순서로 집계할까?
+### 2. 최소 주문 금액과 추종 오차
 
-![체결 세 건을 모두 연결하는 유일한 경로를 찾아 완료 1건과 진행 수량 2를 구분](assets/topics/integrity.png)
+- **문제** — 최소 주문 금액보다 작은 매수가 반복되면 목표 수량과 실제 보유량의 차이가 누적
+- **설계** — 미반영 수량을 [Delta 장부](examples/delta/ledger.go)에 적립. 다음 [주문 트리거](examples/trigger/dispatcher.go)에서 진입과 감축을 상계한 순량으로 주문 방향 결정
+- **검증** — 소액 매수 두 건을 각각 버린 경우와 합산 주문한 경우의 목표 수량 대비 오차 **6.256% → 0.00625%** · [부분 체결과 재주문 결과](docs/tracking-accuracy.md)
 
-이전에는 잔량 0에서 출발하는 체결이 두 개면 집계를 멈췄습니다. 이제는 작은 묶음을 직접 연결하고, 분기하면 전체 경로의 유일성을 검사합니다. **체결 1만 건과 분기점 3,333개**를 한 밀리초에 넣은 합성 시험에서 정렬 시간 중앙값은 **1.82ms**, p95는 **2.48ms**였습니다.
+### 3. 연결 단절과 서버 재시작
 
-[정렬 원리](docs/data-integrity.md) · [릴리스 비교와 부하 시험](docs/order-stress.md) · [경로 탐색 코드](src/history/history-order.mjs) · [완전탐색 대조](tests/order.test.mjs)
+- **문제** — 원천 연결 단절 시 체결 누락, 주문 직후 서버 중단 시 중복 주문 위험
+- **설계** — 재연결 시 원천 수량 차이를 보정하고 전량 종료를 우선 처리. 재시작 시 [저널 재생](examples/recovery/recovery.go) 후 [기존 주문 ID로 접수 여부 조회](examples/execution/executor.go)
+- **검증** — 10초 단절 중 원천 지갑이 전량 매도한 사례에서 재접속 허용 **5.74초 후** 모의 계좌 잔량 0 확인. 별도 강제 종료 시험에서 재시작 후 중복 주문 **0건** · [추가 매수·감축 시 남은 이격](docs/recovery.md)
 
-### 4. 일반 이력을 읽는 중에도 추적 지갑을 먼저 갱신하기
+## Verify Locally
 
-![전역 한도와 일반 요청 한도를 함께 적용하고 응답 후 실제 비용으로 정산](assets/topics/budget.png)
-
-[요청 우선순위](docs/rate-limit-scheduling.md) · [REST 한도 제어 코드](src/scheduler/rest-admission-gate.mjs) · [429 테스트](tests/gate.test.mjs) · [WebSocket 재연결](docs/websocket-sync.md)
-
-### 5. 이전 작업이 끝나면서 새 요청을 지우는 문제
-
-![요청 세대와 완료 세대를 따로 기록해 두 번째 요청을 보존](assets/topics/recovery.png)
-
-[재시도와 중복 처리](docs/recovery-idempotency.md) · [완료 SQL](sql/completion.sql) · [거래소 응답이 사라졌을 때](docs/architecture.md)
-
-## 직접 실행하기
-
-Node.js 22 이상에서 실행합니다. PostgreSQL 검증에만 Docker가 필요합니다.
+외부 의존성 없이 Go 1.22+ 표준 라이브러리만으로 실행할 수 있다. `-race`에는 CGO와 C 컴파일러가 필요하다.
 
 ```sh
-npm ci
-npm test
-npm run benchmark
-npm run benchmark:order
-npm run benchmark:replay
-npm run benchmark:stress
-npm run test:pg
+go test -race -count=1 ./...
+go test ./examples/history -run '^$' -bench BenchmarkOrderSameMs -benchmem
 ```
 
-공개 코드는 서비스에서 분리한 이력 수집·통계 계산·REST 한도 제어 모듈과 검증용 SQL입니다. 합성 체결과 임시 DB를 사용하며 거래소 키 없이 실행됩니다. 전략 점수 산식, 인증과 주문 전송 코드, 운영 데이터 원본은 제외했습니다. [실행 결과를 해석하는 법](docs/testing-and-operation.md)
+Docker와 Make가 있으면 `make verify`로 Go 정적 검사, 경쟁 탐지, PostgreSQL 18 검증을 한 번에 실행할 수 있다. [GitHub Actions](.github/workflows/verify.yml)도 같은 [Makefile](Makefile)을 사용한다.
 
-## 실제 운영 화면
+SQL 검증: [후보 선정](sql/selection.sql) · [자금 예약](sql/reservation.sql) · [중복 처리](sql/idempotency.sql)
 
-[웹 콘솔 시연과 화면 6장](docs/console.md)에서 지갑 통계, 추적 대상, 거래소별 계좌와 오류 처리 과정을 볼 수 있습니다.
+## Documentation
+
+| 영역 | 문서 |
+| :--- | :--- |
+| 구조·데이터 | [아키텍처와 공개 코드](docs/architecture.md) · [데이터 모델](docs/database.md) · [운영 콘솔](docs/console.md) |
+| 수집·선정 | [지갑 발굴과 API 한도](docs/wallet-discovery.md) · [체결 순서 복원](docs/history-reconstruction.md) · [지갑 선정](docs/wallet-selection.md) |
+| 주문·장부 | [실시간 처리](docs/realtime-processing.md) · [누적 Delta](docs/delta-ledger.md) · [주문 트리거](docs/order-trigger.md) |
+| 실행·복구 | [주문 상태와 체결](docs/order-execution.md) · [자금 예약](docs/capital-management.md) · [장애 복구](docs/recovery.md) |
+| 검증 | [부하 실험](docs/performance.md) · [추종 정확도](docs/tracking-accuracy.md) · [실험 조건과 JSON](benchmarks/README.md) |

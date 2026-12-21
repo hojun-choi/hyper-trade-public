@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="300" viewBox="0 0 960 300" font-family="sans-serif" font-size="18" fill="#172335">
+<title>주문을 다시 보내기 전 확인할 것</title><rect width="960" height="300" fill="white"/>
+<text x="28" y="41" font-weight="bold" font-size="23">응답이 없을 때는 같은 ID를 조회한다</text>
+<g fill="#f3f6f9"><rect x="25" y="130" width="166" height="62"/><rect x="242" y="67" width="245" height="53"/><rect x="242" y="135" width="245" height="53" fill="#fff1e4"/><rect x="242" y="203" width="245" height="53"/></g>
+<path d="M191 161H214V94H242M214 161H242M214 161V229H242M487 94H544M487 161H544M487 229H544" fill="none" stroke="#70859a" stroke-width="2"/>
+<g text-anchor="middle" font-weight="bold"><text x="108" y="168">요청 ID 생성</text><text x="364" y="101">미전송 확정</text><text x="364" y="168" fill="#943f16">송신 뒤 응답 유실</text><text x="364" y="236">주문 접수 확인</text></g>
+<text x="563" y="101">예약 복원 → 다음 판단 허용</text><text x="563" y="168">예약 유지 → 주문 조회 → 결과 확인</text><text x="563" y="236">개별 체결 대조 → 종결 후 잔량 반환</text></svg>

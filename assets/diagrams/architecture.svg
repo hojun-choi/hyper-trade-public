@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" width="960" height="380" font-family="sans-serif" fill="#172335" font-size="18">
+<title>공개 체결 한 건의 두 경로</title><rect width="960" height="380" fill="white"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4 0 8" fill="#48647d"/></marker></defs>
+<g font-weight="bold"><text x="24" y="38" font-size="23">한 번 수신하고 두 경로에서 사용한다</text><text x="248" y="90" fill="#38638d">지갑 분석</text><text x="248" y="217" fill="#14624b">실시간 주문</text></g>
+<g stroke="#d6dee5" fill="#f7f9fb"><rect x="22" y="143" width="174" height="90" rx="7"/><rect x="247" y="105" width="184" height="66" rx="7"/><rect x="484" y="105" width="184" height="66" rx="7"/><rect x="728" y="105" width="205" height="66" rx="7"/>
+<rect x="247" y="231" width="184" height="66" rx="7"/><rect x="484" y="231" width="184" height="66" rx="7"/><rect x="728" y="231" width="205" height="66" rx="7"/></g>
+<g text-anchor="middle"><text x="109" y="178" font-weight="bold">Hyperliquid</text><text x="109" y="207">공개 체결 WS</text><text x="339" y="145">주소 발굴 · 이력</text><text x="576" y="145">거래 복원 · 통계</text><text x="830" y="145">풀별 명단 선정</text><text x="339" y="271">추적 대상 확인</text><text x="576" y="271">Delta · 주문 예약</text><text x="830" y="271">Coinone / Binance</text><text x="706" y="361" fill="#48647d" font-size="16">체결 확인 · 미체결분 반환</text></g>
+<g stroke="#48647d" stroke-width="1.7" fill="none" marker-end="url(#a)"><path d="M196 175H220V138H243"/><path d="M196 202H220V264H243"/><path d="M431 138H480"/><path d="M668 138H724"/><path d="M431 264H480"/><path d="M668 264H724"/><path d="M831 171V198H385V227" stroke-dasharray="5 4"/><path d="M831 297V333H576V301"/></g></svg>

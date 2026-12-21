@@ -1,0 +1,911 @@
+{
+  "title": "단절·복구 시간과 추종 목표 이격",
+  "measurement": {
+    "scenarioCount": 12,
+    "environment": "격리 Go 엔진 + 합성 원천·거래소 + 임시 DB. 운영 실적이 아닌 합성 시험.",
+    "operations": [
+      "add",
+      "reduce",
+      "close"
+    ],
+    "modes": [
+      "normal",
+      "disconnect"
+    ],
+    "requestedOutageMsValues": [
+      0,
+      1000,
+      3000,
+      10000
+    ],
+    "observationWindowMs": 25000,
+    "tailMs": 1500,
+    "pollMs": 50,
+    "timeReference": "단위는 ms다. 정상·단절 모두 원천 체결을 보낸 때가 0이다. 단절 실험에서는 접속을 막고 약 200ms 뒤 체결을 보냈다. disconnectToPublishMs와 outageHeldMs는 각각 차단부터 체결, 차단부터 해제까지의 구간 길이다. 접속 허용 뒤 재연결까지는 wsReconnectMs에서 publishToUnblockMs를 뺀다.",
+    "timeFields": "checkpointChangedMs=체크포인트 변경, verificationMs=검증, orderPostMs=주문 게시, fillSimulatedMs=합성 체결, managedTargetMs=관리 목표 반영, quantityRecoveryMs=수량 회복, responsibilityEndedMs=책임 종료, actualObservationMs=실제 관측 시간.",
+    "simulationBoundary": "체결은 게시된 주문을 관측한 뒤에만 호출되는 합성 픽스처 체결이다. 주문 게시, 체결 시뮬레이션, 관리 수량 장부, 거래소 자산 잔고는 따로 기록한다.",
+    "trackingGapDefinition": "목표 관리 수량 = 원천 부호 수량 × (진입 시점 관리 수량 ÷ 진입 시점 원천 수량). 오차가 양수면 목표 대비 부족, 음수면 과다다.",
+    "recoveryDefinition": "|관리 수량 - 목표 관리 수량| <= 1 수량 양자이고 |거래소 자산 - 목표 관리 수량| <= 1 수량 양자다.",
+    "toleranceQuantum": "0.00000001",
+    "normalPathNote": "정상·단절 두 모드는 같은 로컬 루프백 프록시를 통해 동일 합성 원천 스텁으로 연결되며, 그 밖의 설정·픽스처·관측은 같다.",
+    "notRecoveredNote": "status가 not_recovered인 조건은 25초 관측 창 안에 회복되지 않아 주문 게시·합성 체결·관리 목표·수량 회복·책임 종료 시간이 null이다."
+  },
+  "scenarios": [
+    {
+      "id": "normal-add",
+      "operation": "add",
+      "mode": "normal",
+      "requestedOutageMs": 0,
+      "status": "recovered",
+      "timingMs": {
+        "disconnectToPublishMs": null,
+        "outageHeldMs": null,
+        "publishToUnblockMs": null,
+        "wsReconnectMs": null,
+        "wsSubscribeMs": null,
+        "restPositionReadMs": null,
+        "checkpointChangedMs": 50.8,
+        "verificationMs": 50.8,
+        "orderPostMs": 50.9,
+        "fillSimulatedMs": 51.2,
+        "managedTargetMs": 100.1,
+        "quantityRecoveryMs": 100,
+        "responsibilityEndedMs": null,
+        "actualObservationMs": 1637.9
+      },
+      "quantities": {
+        "sourceBefore": "0.5",
+        "sourceAfter": "1",
+        "managedBefore": "0.00022222",
+        "managedFinal": "0.00044444",
+        "assetBefore": "0.00022222",
+        "assetFinal": "0.00044444",
+        "expectedTargetManaged": "0.00044444",
+        "sourceDelta": "0.5",
+        "managedDelta": "0.00022222",
+        "assetDelta": "0.00022222"
+      },
+      "trackingGap": {
+        "maxAbsGap": "0.00022222",
+        "maxSignedGap": "0.00022222",
+        "maxGapAtMs": 2.3,
+        "maxAbsExchangeGap": "0.00022222",
+        "maxExchangeGapAtMs": 2.3,
+        "finalManagedGap": "0",
+        "finalExchangeGap": "0",
+        "finalManagedQty": "0.00044444",
+        "finalAssetBtc": "0.00044444",
+        "finalExpectedTarget": "0.00044444",
+        "finalDesiredQty": "0.00044444",
+        "finalCheckpointQty": "1.00000000",
+        "finalCheckpointQuality": "CONTIGUOUS",
+        "recoveredWithinWindow": true
+      },
+      "wsCounts": {
+        "connectionsBefore": 1,
+        "connectionsAfter": 1,
+        "tradeSubsBefore": 1,
+        "tradeSubsAfter": 1,
+        "positionReadsBefore": 1,
+        "positionReadsAfter": 1
+      },
+      "posts": [
+        {
+          "side": "BUY",
+          "orderType": "MARKET",
+          "amount": "20000",
+          "qty": null,
+          "accepted": true,
+          "reason": null
+        },
+        {
+          "side": "BUY",
+          "orderType": "MARKET",
+          "amount": "20000.2",
+          "qty": null,
+          "accepted": true,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "id": "normal-reduce",
+      "operation": "reduce",
+      "mode": "normal",
+      "requestedOutageMs": 0,
+      "status": "recovered",
+      "timingMs": {
+        "disconnectToPublishMs": null,
+        "outageHeldMs": null,
+        "publishToUnblockMs": null,
+        "wsReconnectMs": null,
+        "wsSubscribeMs": null,
+        "restPositionReadMs": null,
+        "checkpointChangedMs": 51,
+        "verificationMs": 51,
+        "orderPostMs": 51.1,
+        "fillSimulatedMs": 51.3,
+        "managedTargetMs": 101,
+        "quantityRecoveryMs": 101,
+        "responsibilityEndedMs": null,
+        "actualObservationMs": 1632.8
+      },
+      "quantities": {
+        "sourceBefore": "0.5",
+        "sourceAfter": "0.25",
+        "managedBefore": "0.00022222",
+        "managedFinal": "0.00011112",
+        "assetBefore": "0.00022222",
+        "assetFinal": "0.00011112",
+        "expectedTargetManaged": "0.00011111",
+        "sourceDelta": "-0.25",
+        "managedDelta": "-0.0001111",
+        "assetDelta": "-0.0001111"
+      },
+      "trackingGap": {
+        "maxAbsGap": "0.00011111",
+        "maxSignedGap": "-0.00011111",
+        "maxGapAtMs": 1.7,
+        "maxAbsExchangeGap": "0.00011111",
+        "maxExchangeGapAtMs": 1.7,
+        "finalManagedGap": "-0.00000001",
+        "finalExchangeGap": "-0.00000001",
+        "finalManagedQty": "0.00011112",
+        "finalAssetBtc": "0.00011112",
+        "finalExpectedTarget": "0.00011111",
+        "finalDesiredQty": "0.00011112",
+        "finalCheckpointQty": "0.25000000",
+        "finalCheckpointQuality": "CONTIGUOUS",
+        "recoveredWithinWindow": true
+      },
+      "wsCounts": {
+        "connectionsBefore": 1,
+        "connectionsAfter": 1,
+        "tradeSubsBefore": 1,
+        "tradeSubsAfter": 1,
+        "positionReadsBefore": 1,
+        "positionReadsAfter": 1
+      },
+      "posts": [
+        {
+          "side": "BUY",
+          "orderType": "MARKET",
+          "amount": "20000",
+          "qty": null,
+          "accepted": true,
+          "reason": null
+        },
+        {
+          "side": "SELL",
+          "orderType": "MARKET",
+          "amount": null,
+          "qty": "0.0001111",
+          "accepted": true,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "id": "normal-close",
+      "operation": "close",
+      "mode": "normal",
+      "requestedOutageMs": 0,
+      "status": "recovered",
+      "timingMs": {
+        "disconnectToPublishMs": null,
+        "outageHeldMs": null,
+        "publishToUnblockMs": null,
+        "wsReconnectMs": null,
+        "wsSubscribeMs": null,
+        "restPositionReadMs": null,
+        "checkpointChangedMs": 50.5,
+        "verificationMs": 50.5,
+        "orderPostMs": 50.5,
+        "fillSimulatedMs": 50.7,
+        "managedTargetMs": 100.3,
+        "quantityRecoveryMs": 100.3,
+        "responsibilityEndedMs": 693.2,
+        "actualObservationMs": 2226.3
+      },
+      "quantities": {
+        "sourceBefore": "0.5",
+        "sourceAfter": "0",
+        "managedBefore": "0.00022222",
+        "managedFinal": "0.00000000",
+        "assetBefore": "0.00022222",
+        "assetFinal": "0",
+        "expectedTargetManaged": "0",
+        "sourceDelta": "-0.5",
+        "managedDelta": "-0.00022222",
+        "assetDelta": "-0.00022222"
+      },
+      "trackingGap": {
+        "maxAbsGap": "0.00022222",
+        "maxSignedGap": "-0.00022222",
+        "maxGapAtMs": 1.5,
+        "maxAbsExchangeGap": "0.00022222",
+        "maxExchangeGapAtMs": 1.5,
+        "finalManagedGap": "0",
+        "finalExchangeGap": "0",
+        "finalManagedQty": "0.00000000",
+        "finalAssetBtc": "0",
+        "finalExpectedTarget": "0",
+        "finalDesiredQty": "0.00000000",
+        "finalCheckpointQty": "0.00000000",
+        "finalCheckpointQuality": "CONTIGUOUS",
+        "recoveredWithinWindow": true
+      },
+      "wsCounts": {
+        "connectionsBefore": 1,
+        "connectionsAfter": 1,
+        "tradeSubsBefore": 1,
+        "tradeSubsAfter": 1,
+        "positionReadsBefore": 1,
+        "positionReadsAfter": 1
+      },
+      "posts": [
+        {
+          "side": "BUY",
+          "orderType": "MARKET",
+          "amount": "20000",
+          "qty": null,
+          "accepted": true,
+          "reason": null
+        },
+        {
+          "side": "SELL",
+          "orderType": "MARKET",
+          "amount": null,
+          "qty": "0.00022222",
+          "accepted": true,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "id": "outage-add-1000",
+      "operation": "add",
+      "mode": "disconnect",
+      "requestedOutageMs": 1000,
+      "status": "not_recovered",
+      "timingMs": {
+        "disconnectToPublishMs": 200.5,
+        "outageHeldMs": 1000.2,
+        "publishToUnblockMs": 799.7,
+        "wsReconnectMs": 1331.3,
+        "wsSubscribeMs": 1331.3,
+        "restPositionReadMs": 1331.3,
+        "checkpointChangedMs": 1331.3,
+        "verificationMs": 1331.3,
+        "orderPostMs": null,
+        "fillSimulatedMs": null,
+        "managedTargetMs": null,
+        "quantityRecoveryMs": null,
+        "responsibilityEndedMs": null,
+        "actualObservationMs": 25024.5
+      },
+      "quantities": {
+        "sourceBefore": "0.5",
+        "sourceAfter": "1",
+        "managedBefore": "0.00022222",
+        "managedFinal": "0.00022222",
+        "assetBefore": "0.00022222",
+        "assetFinal": "0.00022222",
+        "expectedTargetManaged": "0.00044444",
+        "sourceDelta": "0.5",
+        "managedDelta": "0",
+        "assetDelta": "0"
+      },
+      "trackingGap": {
+        "maxAbsGap": "0.00022222",
+        "maxSignedGap": "0.00022222",
+        "maxGapAtMs": 1.7,
+        "maxAbsExchangeGap": "0.00022222",
+        "maxExchangeGapAtMs": 1.7,
+        "finalManagedGap": "0.00022222",
+        "finalExchangeGap": "0.00022222",
+        "finalManagedQty": "0.00022222",
+        "finalAssetBtc": "0.00022222",
+        "finalExpectedTarget": "0.00044444",
+        "finalDesiredQty": "0.00022222",
+        "finalCheckpointQty": "1.00000000",
+        "finalCheckpointQuality": "CONTIGUOUS",
+        "recoveredWithinWindow": false
+      },
+      "wsCounts": {
+        "connectionsBefore": 1,
+        "connectionsAfter": 2,
+        "tradeSubsBefore": 1,
+        "tradeSubsAfter": 2,
+        "positionReadsBefore": 1,
+        "positionReadsAfter": 2
+      },
+      "posts": [
+        {
+          "side": "BUY",
+          "orderType": "MARKET",
+          "amount": "20000",
+          "qty": null,
+          "accepted": true,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "id": "outage-add-3000",
+      "operation": "add",
+      "mode": "disconnect",
+      "requestedOutageMs": 3000,
+      "status": "not_recovered",
+      "timingMs": {
+        "disconnectToPublishMs": 199.5,
+        "outageHeldMs": 2999.7,
+        "publishToUnblockMs": 2800.3,
+        "wsReconnectMs": 3311.9,
+        "wsSubscribeMs": 3311.9,
+        "restPositionReadMs": 3360.8,
+        "checkpointChangedMs": 3360.8,
+        "verificationMs": 3360.8,
+        "orderPostMs": null,
+        "fillSimulatedMs": null,
+        "managedTargetMs": null,
+        "quantityRecoveryMs": null,
+        "responsibilityEndedMs": null,
+        "actualObservationMs": 25009.6
+      },
+      "quantities": {
+        "sourceBefore": "0.5",
+        "sourceAfter": "1",
+        "managedBefore": "0.00022222",
+        "managedFinal": "0.00022222",
+        "assetBefore": "0.00022222",
+        "assetFinal": "0.00022222",
+        "expectedTargetManaged": "0.00044444",
+        "sourceDelta": "0.5",
+        "managedDelta": "0",
+        "assetDelta": "0"
+      },
+      "trackingGap": {
+        "maxAbsGap": "0.00022222",
+        "maxSignedGap": "0.00022222",
+        "maxGapAtMs": 1.5,
+        "maxAbsExchangeGap": "0.00022222",
+        "maxExchangeGapAtMs": 1.5,
+        "finalManagedGap": "0.00022222",
+        "finalExchangeGap": "0.00022222",
+        "finalManagedQty": "0.00022222",
+        "finalAssetBtc": "0.00022222",
+        "finalExpectedTarget": "0.00044444",
+        "finalDesiredQty": "0.00022222",
+        "finalCheckpointQty": "1.00000000",
+        "finalCheckpointQuality": "CONTIGUOUS",
+        "recoveredWithinWindow": false
+      },
+      "wsCounts": {
+        "connectionsBefore": 1,
+        "connectionsAfter": 2,
+        "tradeSubsBefore": 1,
+        "tradeSubsAfter": 2,
+        "positionReadsBefore": 1,
+        "positionReadsAfter": 2
+      },
+      "posts": [
+        {
+          "side": "BUY",
+          "orderType": "MARKET",
+          "amount": "20000",
+          "qty": null,
+          "accepted": true,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "id": "outage-add-10000",
+      "operation": "add",
+      "mode": "disconnect",
+      "requestedOutageMs": 10000,
+      "status": "not_recovered",
+      "timingMs": {
+        "disconnectToPublishMs": 200.1,
+        "outageHeldMs": 9999.1,
+        "publishToUnblockMs": 9799,
+        "wsReconnectMs": 15337.8,
+        "wsSubscribeMs": 15337.9,
+        "restPositionReadMs": 15388.9,
+        "checkpointChangedMs": 15388.9,
+        "verificationMs": 15388.9,
+        "orderPostMs": null,
+        "fillSimulatedMs": null,
+        "managedTargetMs": null,
+        "quantityRecoveryMs": null,
+        "responsibilityEndedMs": null,
+        "actualObservationMs": 25034.3
+      },
+      "quantities": {
+        "sourceBefore": "0.5",
+        "sourceAfter": "1",
+        "managedBefore": "0.00022222",
+        "managedFinal": "0.00022222",
+        "assetBefore": "0.00022222",
+        "assetFinal": "0.00022222",
+        "expectedTargetManaged": "0.00044444",
+        "sourceDelta": "0.5",
+        "managedDelta": "0",
+        "assetDelta": "0"
+      },
+      "trackingGap": {
+        "maxAbsGap": "0.00022222",
+        "maxSignedGap": "0.00022222",
+        "maxGapAtMs": 1.4,
+        "maxAbsExchangeGap": "0.00022222",
+        "maxExchangeGapAtMs": 1.4,
+        "finalManagedGap": "0.00022222",
+        "finalExchangeGap": "0.00022222",
+        "finalManagedQty": "0.00022222",
+        "finalAssetBtc": "0.00022222",
+        "finalExpectedTarget": "0.00044444",
+        "finalDesiredQty": "0.00022222",
+        "finalCheckpointQty": "1.00000000",
+        "finalCheckpointQuality": "CONTIGUOUS",
+        "recoveredWithinWindow": false
+      },
+      "wsCounts": {
+        "connectionsBefore": 1,
+        "connectionsAfter": 2,
+        "tradeSubsBefore": 1,
+        "tradeSubsAfter": 2,
+        "positionReadsBefore": 1,
+        "positionReadsAfter": 2
+      },
+      "posts": [
+        {
+          "side": "BUY",
+          "orderType": "MARKET",
+          "amount": "20000",
+          "qty": null,
+          "accepted": true,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "id": "outage-reduce-1000",
+      "operation": "reduce",
+      "mode": "disconnect",
+      "requestedOutageMs": 1000,
+      "status": "not_recovered",
+      "timingMs": {
+        "disconnectToPublishMs": 200,
+        "outageHeldMs": 999.7,
+        "publishToUnblockMs": 799.7,
+        "wsReconnectMs": 1338.3,
+        "wsSubscribeMs": 1338.4,
+        "restPositionReadMs": 1338.4,
+        "checkpointChangedMs": 1338.4,
+        "verificationMs": 1338.4,
+        "orderPostMs": null,
+        "fillSimulatedMs": null,
+        "managedTargetMs": null,
+        "quantityRecoveryMs": null,
+        "responsibilityEndedMs": null,
+        "actualObservationMs": 25049.8
+      },
+      "quantities": {
+        "sourceBefore": "0.5",
+        "sourceAfter": "0.25",
+        "managedBefore": "0.00022222",
+        "managedFinal": "0.00022222",
+        "assetBefore": "0.00022222",
+        "assetFinal": "0.00022222",
+        "expectedTargetManaged": "0.00011111",
+        "sourceDelta": "-0.25",
+        "managedDelta": "0",
+        "assetDelta": "0"
+      },
+      "trackingGap": {
+        "maxAbsGap": "0.00011111",
+        "maxSignedGap": "-0.00011111",
+        "maxGapAtMs": 1.5,
+        "maxAbsExchangeGap": "0.00011111",
+        "maxExchangeGapAtMs": 1.5,
+        "finalManagedGap": "-0.00011111",
+        "finalExchangeGap": "-0.00011111",
+        "finalManagedQty": "0.00022222",
+        "finalAssetBtc": "0.00022222",
+        "finalExpectedTarget": "0.00011111",
+        "finalDesiredQty": "0.00022222",
+        "finalCheckpointQty": "0.25000000",
+        "finalCheckpointQuality": "CONTIGUOUS",
+        "recoveredWithinWindow": false
+      },
+      "wsCounts": {
+        "connectionsBefore": 1,
+        "connectionsAfter": 2,
+        "tradeSubsBefore": 1,
+        "tradeSubsAfter": 2,
+        "positionReadsBefore": 1,
+        "positionReadsAfter": 2
+      },
+      "posts": [
+        {
+          "side": "BUY",
+          "orderType": "MARKET",
+          "amount": "20000",
+          "qty": null,
+          "accepted": true,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "id": "outage-reduce-3000",
+      "operation": "reduce",
+      "mode": "disconnect",
+      "requestedOutageMs": 3000,
+      "status": "not_recovered",
+      "timingMs": {
+        "disconnectToPublishMs": 200.1,
+        "outageHeldMs": 2998.7,
+        "publishToUnblockMs": 2798.6,
+        "wsReconnectMs": 3315.7,
+        "wsSubscribeMs": 3315.7,
+        "restPositionReadMs": 3366.1,
+        "checkpointChangedMs": 3366.1,
+        "verificationMs": 3366.1,
+        "orderPostMs": null,
+        "fillSimulatedMs": null,
+        "managedTargetMs": null,
+        "quantityRecoveryMs": null,
+        "responsibilityEndedMs": null,
+        "actualObservationMs": 25019.5
+      },
+      "quantities": {
+        "sourceBefore": "0.5",
+        "sourceAfter": "0.25",
+        "managedBefore": "0.00022222",
+        "managedFinal": "0.00022222",
+        "assetBefore": "0.00022222",
+        "assetFinal": "0.00022222",
+        "expectedTargetManaged": "0.00011111",
+        "sourceDelta": "-0.25",
+        "managedDelta": "0",
+        "assetDelta": "0"
+      },
+      "trackingGap": {
+        "maxAbsGap": "0.00011111",
+        "maxSignedGap": "-0.00011111",
+        "maxGapAtMs": 1.7,
+        "maxAbsExchangeGap": "0.00011111",
+        "maxExchangeGapAtMs": 1.7,
+        "finalManagedGap": "-0.00011111",
+        "finalExchangeGap": "-0.00011111",
+        "finalManagedQty": "0.00022222",
+        "finalAssetBtc": "0.00022222",
+        "finalExpectedTarget": "0.00011111",
+        "finalDesiredQty": "0.00022222",
+        "finalCheckpointQty": "0.25000000",
+        "finalCheckpointQuality": "CONTIGUOUS",
+        "recoveredWithinWindow": false
+      },
+      "wsCounts": {
+        "connectionsBefore": 1,
+        "connectionsAfter": 2,
+        "tradeSubsBefore": 1,
+        "tradeSubsAfter": 2,
+        "positionReadsBefore": 1,
+        "positionReadsAfter": 2
+      },
+      "posts": [
+        {
+          "side": "BUY",
+          "orderType": "MARKET",
+          "amount": "20000",
+          "qty": null,
+          "accepted": true,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "id": "outage-reduce-10000",
+      "operation": "reduce",
+      "mode": "disconnect",
+      "requestedOutageMs": 10000,
+      "status": "not_recovered",
+      "timingMs": {
+        "disconnectToPublishMs": 199.8,
+        "outageHeldMs": 9999.5,
+        "publishToUnblockMs": 9799.7,
+        "wsReconnectMs": 15336.7,
+        "wsSubscribeMs": 15336.7,
+        "restPositionReadMs": 15386,
+        "checkpointChangedMs": 15386,
+        "verificationMs": 15386,
+        "orderPostMs": null,
+        "fillSimulatedMs": null,
+        "managedTargetMs": null,
+        "quantityRecoveryMs": null,
+        "responsibilityEndedMs": null,
+        "actualObservationMs": 25035
+      },
+      "quantities": {
+        "sourceBefore": "0.5",
+        "sourceAfter": "0.25",
+        "managedBefore": "0.00022222",
+        "managedFinal": "0.00022222",
+        "assetBefore": "0.00022222",
+        "assetFinal": "0.00022222",
+        "expectedTargetManaged": "0.00011111",
+        "sourceDelta": "-0.25",
+        "managedDelta": "0",
+        "assetDelta": "0"
+      },
+      "trackingGap": {
+        "maxAbsGap": "0.00011111",
+        "maxSignedGap": "-0.00011111",
+        "maxGapAtMs": 1.5,
+        "maxAbsExchangeGap": "0.00011111",
+        "maxExchangeGapAtMs": 1.5,
+        "finalManagedGap": "-0.00011111",
+        "finalExchangeGap": "-0.00011111",
+        "finalManagedQty": "0.00022222",
+        "finalAssetBtc": "0.00022222",
+        "finalExpectedTarget": "0.00011111",
+        "finalDesiredQty": "0.00022222",
+        "finalCheckpointQty": "0.25000000",
+        "finalCheckpointQuality": "CONTIGUOUS",
+        "recoveredWithinWindow": false
+      },
+      "wsCounts": {
+        "connectionsBefore": 1,
+        "connectionsAfter": 2,
+        "tradeSubsBefore": 1,
+        "tradeSubsAfter": 2,
+        "positionReadsBefore": 1,
+        "positionReadsAfter": 2
+      },
+      "posts": [
+        {
+          "side": "BUY",
+          "orderType": "MARKET",
+          "amount": "20000",
+          "qty": null,
+          "accepted": true,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "id": "outage-close-1000",
+      "operation": "close",
+      "mode": "disconnect",
+      "requestedOutageMs": 1000,
+      "status": "recovered",
+      "timingMs": {
+        "disconnectToPublishMs": 200.1,
+        "outageHeldMs": 999,
+        "publishToUnblockMs": 798.9,
+        "wsReconnectMs": 1336.5,
+        "wsSubscribeMs": 1336.5,
+        "restPositionReadMs": 1386,
+        "checkpointChangedMs": 1386,
+        "verificationMs": 1386,
+        "orderPostMs": 1485.6,
+        "fillSimulatedMs": 1485.7,
+        "managedTargetMs": 1536,
+        "quantityRecoveryMs": 1536,
+        "responsibilityEndedMs": 2475.3,
+        "actualObservationMs": 4001.8
+      },
+      "quantities": {
+        "sourceBefore": "0.5",
+        "sourceAfter": "0",
+        "managedBefore": "0.00022222",
+        "managedFinal": "0.00000000",
+        "assetBefore": "0.00022222",
+        "assetFinal": "0",
+        "expectedTargetManaged": "0",
+        "sourceDelta": "-0.5",
+        "managedDelta": "-0.00022222",
+        "assetDelta": "-0.00022222"
+      },
+      "trackingGap": {
+        "maxAbsGap": "0.00022222",
+        "maxSignedGap": "-0.00022222",
+        "maxGapAtMs": 1.6,
+        "maxAbsExchangeGap": "0.00022222",
+        "maxExchangeGapAtMs": 1.6,
+        "finalManagedGap": "0",
+        "finalExchangeGap": "0",
+        "finalManagedQty": "0.00000000",
+        "finalAssetBtc": "0",
+        "finalExpectedTarget": "0",
+        "finalDesiredQty": "0.00000000",
+        "finalCheckpointQty": "0.00000000",
+        "finalCheckpointQuality": "CONTIGUOUS",
+        "recoveredWithinWindow": true
+      },
+      "wsCounts": {
+        "connectionsBefore": 1,
+        "connectionsAfter": 2,
+        "tradeSubsBefore": 1,
+        "tradeSubsAfter": 2,
+        "positionReadsBefore": 1,
+        "positionReadsAfter": 2
+      },
+      "posts": [
+        {
+          "side": "BUY",
+          "orderType": "MARKET",
+          "amount": "20000",
+          "qty": null,
+          "accepted": true,
+          "reason": null
+        },
+        {
+          "side": "SELL",
+          "orderType": "MARKET",
+          "amount": null,
+          "qty": "0.00022222",
+          "accepted": true,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "id": "outage-close-3000",
+      "operation": "close",
+      "mode": "disconnect",
+      "requestedOutageMs": 3000,
+      "status": "recovered",
+      "timingMs": {
+        "disconnectToPublishMs": 200.2,
+        "outageHeldMs": 2999.2,
+        "publishToUnblockMs": 2799.1,
+        "wsReconnectMs": 3317,
+        "wsSubscribeMs": 3317,
+        "restPositionReadMs": 3366.4,
+        "checkpointChangedMs": 3366.4,
+        "verificationMs": 3366.4,
+        "orderPostMs": 3466.5,
+        "fillSimulatedMs": 3466.6,
+        "managedTargetMs": 3515.9,
+        "quantityRecoveryMs": 3515.9,
+        "responsibilityEndedMs": 4505.8,
+        "actualObservationMs": 6041.7
+      },
+      "quantities": {
+        "sourceBefore": "0.5",
+        "sourceAfter": "0",
+        "managedBefore": "0.00022222",
+        "managedFinal": "0.00000000",
+        "assetBefore": "0.00022222",
+        "assetFinal": "0",
+        "expectedTargetManaged": "0",
+        "sourceDelta": "-0.5",
+        "managedDelta": "-0.00022222",
+        "assetDelta": "-0.00022222"
+      },
+      "trackingGap": {
+        "maxAbsGap": "0.00022222",
+        "maxSignedGap": "-0.00022222",
+        "maxGapAtMs": 2.2,
+        "maxAbsExchangeGap": "0.00022222",
+        "maxExchangeGapAtMs": 2.2,
+        "finalManagedGap": "0",
+        "finalExchangeGap": "0",
+        "finalManagedQty": "0.00000000",
+        "finalAssetBtc": "0",
+        "finalExpectedTarget": "0",
+        "finalDesiredQty": "0.00000000",
+        "finalCheckpointQty": "0.00000000",
+        "finalCheckpointQuality": "CONTIGUOUS",
+        "recoveredWithinWindow": true
+      },
+      "wsCounts": {
+        "connectionsBefore": 1,
+        "connectionsAfter": 2,
+        "tradeSubsBefore": 1,
+        "tradeSubsAfter": 2,
+        "positionReadsBefore": 1,
+        "positionReadsAfter": 2
+      },
+      "posts": [
+        {
+          "side": "BUY",
+          "orderType": "MARKET",
+          "amount": "20000",
+          "qty": null,
+          "accepted": true,
+          "reason": null
+        },
+        {
+          "side": "SELL",
+          "orderType": "MARKET",
+          "amount": null,
+          "qty": "0.00022222",
+          "accepted": true,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "id": "outage-close-10000",
+      "operation": "close",
+      "mode": "disconnect",
+      "requestedOutageMs": 10000,
+      "status": "recovered",
+      "timingMs": {
+        "disconnectToPublishMs": 200.4,
+        "outageHeldMs": 10000.5,
+        "publishToUnblockMs": 9800.1,
+        "wsReconnectMs": 15346.6,
+        "wsSubscribeMs": 15346.6,
+        "restPositionReadMs": 15346.6,
+        "checkpointChangedMs": 15395.5,
+        "verificationMs": 15395.5,
+        "orderPostMs": 15495.2,
+        "fillSimulatedMs": 15495.3,
+        "managedTargetMs": 15544.5,
+        "quantityRecoveryMs": 15544.5,
+        "responsibilityEndedMs": 16483.8,
+        "actualObservationMs": 18021.7
+      },
+      "quantities": {
+        "sourceBefore": "0.5",
+        "sourceAfter": "0",
+        "managedBefore": "0.00022222",
+        "managedFinal": "0.00000000",
+        "assetBefore": "0.00022222",
+        "assetFinal": "0",
+        "expectedTargetManaged": "0",
+        "sourceDelta": "-0.5",
+        "managedDelta": "-0.00022222",
+        "assetDelta": "-0.00022222"
+      },
+      "trackingGap": {
+        "maxAbsGap": "0.00022222",
+        "maxSignedGap": "-0.00022222",
+        "maxGapAtMs": 1.7,
+        "maxAbsExchangeGap": "0.00022222",
+        "maxExchangeGapAtMs": 1.7,
+        "finalManagedGap": "0",
+        "finalExchangeGap": "0",
+        "finalManagedQty": "0.00000000",
+        "finalAssetBtc": "0",
+        "finalExpectedTarget": "0",
+        "finalDesiredQty": "0.00000000",
+        "finalCheckpointQty": "0.00000000",
+        "finalCheckpointQuality": "CONTIGUOUS",
+        "recoveredWithinWindow": true
+      },
+      "wsCounts": {
+        "connectionsBefore": 1,
+        "connectionsAfter": 2,
+        "tradeSubsBefore": 1,
+        "tradeSubsAfter": 2,
+        "positionReadsBefore": 1,
+        "positionReadsAfter": 2
+      },
+      "posts": [
+        {
+          "side": "BUY",
+          "orderType": "MARKET",
+          "amount": "20000",
+          "qty": null,
+          "accepted": true,
+          "reason": null
+        },
+        {
+          "side": "SELL",
+          "orderType": "MARKET",
+          "amount": null,
+          "qty": "0.00022222",
+          "accepted": true,
+          "reason": null
+        }
+      ]
+    }
+  ]
+}

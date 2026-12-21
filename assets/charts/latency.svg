@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="357" viewBox="0 0 960 357" fill="#172335" font-size="17" font-family="sans-serif">
+<title>체결을 보낸 시점부터 Coinone 대역이 주문을 받기까지</title><rect width="960" height="357" fill="white"/><text x="24" y="36" font-weight="bold" font-size="22">Coinone 주문 수신 지연</text>
+<g fill="#536779" font-size="16"><text x="24" y="77">배경 건/초</text><text x="123" y="77">0ms</text><text x="261" y="77">2</text><text x="391" y="77">4</text><text x="521" y="77">6</text><text x="651" y="77">8</text><text x="781" y="77">10</text><text x="852" y="77">p99</text></g>
+<g stroke="#d8e0e7"><path d="M136 88V301M266 88V301M396 88V301M526 88V301M656 88V301M786 88V301"/></g>
+<g text-anchor="end"><text x="99" y="117">0</text><text x="99" y="160">100</text><text x="99" y="203">1,000</text><text x="99" y="246">5,000</text><text x="99" y="289">10,000</text></g>
+<path stroke="#a9bac9" stroke-width="2" d="M457.2 111H618.9M441.2 154H620.8M442.6 197H595M454.6 240H666.3M433.2 283H621.7"/>
+<g fill="#29619e"><circle cx="457.2" cy="111" r="6"/><circle cx="441.2" cy="154" r="6"/><circle cx="442.6" cy="197" r="6"/><circle cx="454.6" cy="240" r="6"/><circle cx="433.2" cy="283" r="6"/><circle cx="595" cy="30" r="6"/><text x="607" y="36">p50</text></g>
+<g fill="#137155"><rect x="559.7" y="106" width="10" height="10"/><rect x="528.1" y="149" width="10" height="10"/><rect x="534.5" y="192" width="10" height="10"/><rect x="583.9" y="235" width="10" height="10"/><rect x="560.8" y="278" width="10" height="10"/><rect x="686" y="25" width="10" height="10"/><text x="703" y="36">p95</text></g>
+<g fill="#954219"><path d="M619 104l7 7-7 7-7-7ZM621 147l7 7-7 7-7-7ZM595 190l7 7-7 7-7-7ZM666 233l7 7-7 7-7-7ZM622 276l7 7-7 7-7-7ZM791 23l7 7-7 7-7-7Z"/><text x="806" y="36">p99</text><text x="841" y="117">7.43ms</text><text x="841" y="160">7.46ms</text><text x="841" y="203">7.06ms</text><text x="841" y="246">8.16ms</text><text x="841" y="289">7.47ms</text></g>
+<text x="24" y="338" fill="#536779" font-size="16">각 조건 100건, 1회 측정 · 원천 대역 전송 직전부터 주문 수신까지 · 체결 대기 제외</text></svg>

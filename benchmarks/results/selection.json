@@ -1,0 +1,131 @@
+{
+  "title": "선정 질의 실행 시간과 실행 계획",
+  "measurement": {
+    "conditionCount": 1,
+    "target": "격리 루프백 임시 DB에서 실제 Go 제품 선정 질의 실행",
+    "database": "새 마이그레이션으로 구성한 격리 루프백 임시 DB, 적재 후 통계 갱신",
+    "seed": {
+      "wallets": 100000,
+      "combos": 800000,
+      "trackedCombos": 200,
+      "copyCycles": 0,
+      "supportedCoins": 4,
+      "directions": 2,
+      "allCombosEligible": true,
+      "dataDistribution": "source_n=20, source_return_sum=1.01..10.99, source_worst=-1.00..0.99, initial=11, max=20"
+    },
+    "queryParams": {
+      "referenceTime": "2026-12-21T00:00:00.000Z",
+      "readTail": false
+    },
+    "warmupRuns": 2,
+    "timedRuns": 7,
+    "measurement": "Node 클라이언트 왕복 시간으로 1회 질의를 측정했다.",
+    "explainNote": "실행 계획의 executionTimeMs는 별도 실행 계획 측정의 값이며, 아래 7회 왕복 실측과 구분해 기록한다."
+  },
+  "returnedRows": 400,
+  "elapsedMs": {
+    "runs": 7,
+    "minMs": 1438.942,
+    "medianMs": 1445.145,
+    "maxMs": 1446.454,
+    "meanMs": 1443.926
+  },
+  "timedRunSamplesMs": [
+    1440.704,
+    1438.942,
+    1446.454,
+    1444.894,
+    1445.201,
+    1445.145,
+    1446.14
+  ],
+  "explain": {
+    "planningTimeMs": 0.238,
+    "executionTimeMs": 1600.68,
+    "resultRows": 400,
+    "sharedHitBlocks": 15938,
+    "sharedReadBlocks": 1930,
+    "tempReadBlocks": 29043,
+    "tempWrittenBlocks": 21365,
+    "nodeCount": 8,
+    "nodes": [
+      {
+        "depth": 0,
+        "nodeType": "Sort",
+        "actualRows": 400,
+        "planRows": 59256,
+        "actualTotalTimeMs": 1598.056,
+        "sharedHitBlocks": 15938,
+        "sharedReadBlocks": 1930,
+        "sortMethod": "quicksort",
+        "sortSpaceUsedKb": 88
+      },
+      {
+        "depth": 1,
+        "nodeType": "Subquery Scan",
+        "actualRows": 400,
+        "planRows": 59256,
+        "actualTotalTimeMs": 1597.9,
+        "sharedHitBlocks": 15938,
+        "sharedReadBlocks": 1930
+      },
+      {
+        "depth": 2,
+        "nodeType": "WindowAgg",
+        "actualRows": 800000,
+        "planRows": 88880,
+        "actualTotalTimeMs": 1143.228,
+        "sharedHitBlocks": 15938,
+        "sharedReadBlocks": 1930
+      },
+      {
+        "depth": 3,
+        "nodeType": "WindowAgg",
+        "actualRows": 800000,
+        "planRows": 88880,
+        "actualTotalTimeMs": 849.248,
+        "sharedHitBlocks": 15938,
+        "sharedReadBlocks": 1930
+      },
+      {
+        "depth": 4,
+        "nodeType": "Gather Merge",
+        "actualRows": 800000,
+        "planRows": 88880,
+        "actualTotalTimeMs": 704.986,
+        "sharedHitBlocks": 15938,
+        "sharedReadBlocks": 1930
+      },
+      {
+        "depth": 5,
+        "nodeType": "Sort",
+        "actualRows": 266666.67,
+        "planRows": 37033,
+        "actualTotalTimeMs": 565.571,
+        "sharedHitBlocks": 15938,
+        "sharedReadBlocks": 1930,
+        "sortMethod": "external merge",
+        "sortSpaceUsedKb": 27416
+      },
+      {
+        "depth": 6,
+        "nodeType": "Seq Scan",
+        "actualRows": 266666.67,
+        "planRows": 37033,
+        "actualTotalTimeMs": 136.095,
+        "sharedHitBlocks": 15848,
+        "sharedReadBlocks": 1930
+      },
+      {
+        "depth": 2,
+        "nodeType": "Seq Scan",
+        "actualRows": 0,
+        "planRows": 1,
+        "actualTotalTimeMs": 0,
+        "sharedHitBlocks": 0,
+        "sharedReadBlocks": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="345" viewBox="0 0 960 345" font-family="sans-serif" font-size="18" fill="#172335">
+<title>끊긴 지점에 따라 달라지는 복구 절차</title><rect width="960" height="345" fill="white"/>
+<g text-anchor="middle"><g font-size="22" font-weight="bold"><text x="246" y="40">원천 소켓 단절</text><text x="714" y="40">주문 후 서버 중단</text></g>
+<path d="M480 20V315" stroke="#d0d8e0"/><g stroke="#7892a8" stroke-width="2" fill="none"><path d="M246 98V132l-6-7m6 7 6-7M714 98V132l-6-7m6 7 6-7M246 167V201l-6-7m6 7 6-7M714 167V201l-6-7m6 7 6-7"/></g>
+<text x="246" y="86">재연결 · 재구독</text><text x="714" y="86">단일 실행 확인 · 저널 재생</text>
+<text x="246" y="157">원천 포지션과 주기 확인</text><text x="714" y="157">기존 ID로 주문과 체결 조회</text>
+<text x="246" y="226">같은 주기의 순차이 보정</text><text x="714" y="226">예약 금액과 실제 잔고 대조</text>
+<rect x="44" y="263" width="872" height="54" fill="#eef4fa"/><text x="480" y="297" font-weight="bold" fill="#1e5484">종료할 거래를 먼저 확인하고, 일반 판단은 유효한 미처리 신호가 있을 때만 재개</text></g></svg>

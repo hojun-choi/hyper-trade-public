@@ -1,34 +1,48 @@
-[
-  {
-    "input": 24000,
-    "before": {
-      "requests": 13,
-      "rows": 24012,
-      "weight": 1461,
-      "retained": 10000
-    },
-    "after": {
-      "requests": 7,
-      "rows": 10007,
-      "weight": 644,
-      "retained": 10000
-    },
-    "sameStats": true
+{
+  "title": "최근 요청 이력 대조",
+  "measurement": {
+    "conditionCount": 1,
+    "syntheticFills": 200000,
+    "pageCap": 2000,
+    "retainedCap": 10000,
+    "target": "실제 Go 원천 이력 수집 경로를 임시 패키지 내 계측으로 측정",
+    "productFilesModified": false,
+    "serverModel": "합성 info 콜백: userFills는 최신 2000건, userFillsByTime은 오름차순 구간을 2000건 상한으로 반환",
+    "elapsedNote": "Go 경과 시간에는 합성 JSON 페이지 직렬화·파싱이 포함되며 네트워크·실거래소는 거치지 않는다."
   },
-  {
-    "input": 200000,
-    "before": {
-      "requests": 101,
-      "rows": 200100,
-      "weight": 12025,
-      "retained": 10000
-    },
-    "after": {
+  "recentRequests": {
+    "newRecent": {
+      "elapsedMs": 67.195,
+      "firstRequestType": "userFills",
       "requests": 7,
-      "rows": 10012,
-      "weight": 644,
-      "retained": 10000
+      "pagesLastAttempt": 7,
+      "provedEnded": true,
+      "retainedFills": 10000,
+      "retentionReason": "WINDOW_UNIQUE_FILL_CAP_REACHED",
+      "rowsServed": 10012,
+      "uniqueAllFills": 10000
     },
-    "sameStats": true
+    "oldFullScan": {
+      "elapsedMs": 892.655,
+      "firstRequestType": "userFillsByTime",
+      "attempts": 11,
+      "requests": 101,
+      "provedEnded": true,
+      "retainedFills": 10000,
+      "rowsServed": 200200,
+      "uniqueAllFills": 200000
+    },
+    "savings": {
+      "requestsReduced": 94,
+      "requestRatio": 14.43,
+      "rowsAvoided": 190188,
+      "rowRatio": 20.0
+    }
+  },
+  "separatePriorExperiment": {
+    "note": "기존 실험 제공 수치다. 이번 최근 요청 대조 입력 파일에는 포함되지 않았으며 별도 조건으로 기록한다.",
+    "condition": "동일 ms 2천건",
+    "orderGroupMs": 0.36015,
+    "reduceMs": 14.259
   }
-]
+}

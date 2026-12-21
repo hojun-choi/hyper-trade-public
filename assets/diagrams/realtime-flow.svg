@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="354" viewBox="0 0 960 354" font-family="sans-serif" font-size="17" fill="#172335">
+<title>앞 주문 응답 전에 다음 판단을 시작하는 시퀀스</title><rect width="960" height="354" fill="white"/>
+<g text-anchor="middle" font-weight="bold" font-size="19"><text x="105" y="37">공개 WS</text><text x="345" y="37">수신 큐</text><text x="605" y="37">계좌별 처리</text><text x="852" y="37">모의 거래소</text></g>
+<path d="M105 57V323M345 57V323M605 57V323M852 57V323" stroke="#b4c2ce" stroke-dasharray="4 4"/>
+<g stroke="#286196" stroke-width="2" fill="none"><path d="M105 98H345l-9 -5m9 5-9 5M345 145H605l-9 -5m9 5-9 5M105 192H345l-9 -5m9 5-9 5M345 214H605l-9 -5m9 5-9 5M605 248H852l-9 -5m9 5-9 5M852 320H605l9 -5m-9 5 9 5"/></g>
+<g text-anchor="middle"><text x="225" y="88">체결 A</text><text x="475" y="135">세대 확인 후 전달</text><text x="225" y="182">체결 B</text><text x="475" y="204">B는 장부에 적립</text><text x="728" y="238">A 주문 송신</text><text x="728" y="310">A 주문 응답</text></g>
+<g fill="#14624b" font-weight="bold"><text x="619" y="175">A 계산 중</text><text x="340" y="279">B까지 합친 잔량으로 다음 판단</text></g><circle cx="605" cy="272" r="5" fill="#14624b"/></svg>
