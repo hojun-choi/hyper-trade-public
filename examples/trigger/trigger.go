@@ -1,12 +1,15 @@
 // Package trigger는 Hyper-trade의 한 거래 주기 신호 직렬 처리 경계를 표준
 // 라이브러리만으로 축소한 교육용 예제다.
 //
-// 누적 잔량은 +진입/-감축으로 부호 있게 적립한다. 체결(FILL)과 확정된 정상
-// RETURN(nonzero)만 처리를 시작하는 신호가 되고, ADJUST·오류 반환·미전송 복원은
-// 잔량만 적립한다. 종료·반전은 누적 잔량과 별도의 판단으로 보존한다. 중복 제거와
-// 실제 예약 수량 계산은 바깥에서 이미 끝났다고 가정한다. 입력 수량과 시각은
-// int64 범위 안의 작은 정수만 다룬다. 동시성, 저널, 전략, 실제 주문 전송은
-// 포함하지 않는다.
+// 누적 잔량은 +진입/-감축으로 부호 있게 적립한다. 체결(FILL), 확정된 정상
+// RETURN(nonzero), REST 체결 확정은 처리를 시작하는 신호가 된다. REST 확정은
+// 전량 체결처럼 반환 수량이 0이어도 한 번 재판단하며, 일반 0 수량 체결·반환은
+// 신호가 되지 않는다. ADJUST·오류 반환·미전송 복원은 잔량만 적립한다. 유휴
+// 상태에서 새 체결이 오면 이미 쌓인 잔량과 바로 합산해 시작하고, 계산 중 후속
+// 변화는 별도 잔량으로 적립한다. 종료·반전은 누적 잔량과 별도의 판단으로
+// 보존한다. 중복 제거와 실제 예약 수량 계산은 바깥에서 이미 끝났다고 가정한다.
+// 입력 수량과 시각은 int64 범위 안의 작은 정수만 다룬다. 동시성, 저널, 전략,
+// 실제 주문 전송은 포함하지 않는다.
 package trigger
 
 // EventKind는 이 예제가 잔량에 적립하는 사건 종류다.
@@ -17,6 +20,9 @@ const (
 	KindFill EventKind = "FILL"
 	// KindReturnNormal은 확정된 정상 미체결 반환이다. 0이 아니면 처리를 시작한다.
 	KindReturnNormal EventKind = "RETURN_NORMAL"
+	// KindRestConfirm은 REST 체결 확정 결과다. 반환 수량이 0인 전량 체결도
+	// 한 번의 재판단 신호가 된다.
+	KindRestConfirm EventKind = "REST_CONFIRM"
 	// KindReturnError는 자금 부족·오류로 돌아온 수량이다. 잔량만 적립한다.
 	KindReturnError EventKind = "RETURN_ERROR"
 	// KindAdjust는 누적 수량 차이 보정이다. 잔량만 적립한다.
@@ -37,6 +43,10 @@ type Event struct {
 
 // Triggers는 이 사건이 처리를 시작하는 신호인지 판단한다.
 func (e Event) Triggers() bool {
+	if e.Kind == KindRestConfirm {
+		// 전량 체결 REST 확정은 반환 0이어도 단회 재판단 신호다.
+		return true
+	}
 	return e.Qty != 0 && (e.Kind == KindFill || e.Kind == KindReturnNormal)
 }
 

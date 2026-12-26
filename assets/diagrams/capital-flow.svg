@@ -3,7 +3,7 @@
 <text x="25" y="38" font-size="22" font-weight="bold">슬롯 A가 70을 예약하면 B는 30까지만 쓸 수 있다</text>
 <g fill="#dce7f1"><rect x="245" y="64" width="650" height="38"/><rect x="245" y="115" width="195" height="38"/><rect x="245" y="166" width="195" height="38"/><rect x="245" y="217" width="390" height="38"/></g>
 <g fill="#a44e1b"><rect x="440" y="115" width="455" height="38"/><rect x="440" y="166" width="195" height="38"/></g><path d="M635 166H895V204H635ZM635 217H895V255H635Z" fill="#20588d"/>
-<text x="26" y="90">주문 전</text><text x="26" y="141">A에 예약</text><text x="26" y="192">일부 체결</text><text x="26" y="243">나머지 취소 확정</text>
+<text x="26" y="90">주문 전</text><text x="26" y="141">A 예약 · WS 잠정</text><text x="26" y="192">REST 일부 체결 확인</text><text x="26" y="243">나머지 취소 확정</text>
 <g text-anchor="middle"><text x="570" y="90">가용 100</text><text x="342" y="141">가용 30</text><text x="342" y="192">가용 30</text><text x="440" y="243">가용 60</text>
 <g fill="white"><text x="667" y="141">예약 70</text><text x="537" y="192">예약 30</text><text x="765" y="192">사용 40</text><text x="765" y="243">사용 40</text></g></g>
 <text x="26" y="291" font-size="16" fill="#526579">자기 슬롯 50 + 여유금 20 = 예약 70. 다른 슬롯의 몫을 빌려도 계좌 전체 금액은 같습니다.</text></svg>

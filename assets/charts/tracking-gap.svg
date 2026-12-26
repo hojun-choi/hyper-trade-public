@@ -1,20 +1,118 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 410" width="960" height="410" role="img" aria-labelledby="title desc">
-  <title id="title">주문 단계별 목표 수량과 관리 수량 비교</title>
-  <desc id="desc">부분 체결 직후 목표 1.26006 BTC와 관리 수량 1.061 BTC 사이에 0.19906 BTC의 차이가 있다. 재주문 접수 후에도 차이가 남아 있었고 체결 뒤 0.00006 BTC로 줄었다.</desc>
-  <rect width="960" height="410" fill="white"/>
-  <g font-family="sans-serif" fill="#253143" font-size="17">
-    <text x="28" y="40" font-size="22" font-weight="bold">추가 매수 주문이 일부만 체결됐을 때</text>
-    <circle cx="658" cy="33" r="6" fill="#fff" stroke="#172335" stroke-width="2"/><text x="673" y="39">목표 수량</text>
-    <circle cx="798" cy="33" r="6" fill="#1361b9"/><text x="813" y="39">관리 수량</text>
-    <g stroke="#dce2e9" stroke-width="1"><path d="M104 88H924M104 148H924M104 208H924M104 268H924M104 328H924"/></g>
-    <g fill="#586479" text-anchor="end" font-size="16"><text x="85" y="94">1.3 BTC</text><text x="85" y="154">1.2</text><text x="85" y="214">1.1</text><text x="85" y="274">1.0</text><text x="85" y="334">0.9</text></g>
-    <path d="M320 112V231.4H720V112Z" fill="#fdf0e5"/>
-    <path d="M320 112H720" stroke="#172335" stroke-width="2" stroke-dasharray="7 5"/>
-    <path d="M320 231.4H720" stroke="#1361b9" stroke-width="2"/>
-    <g stroke="#172335" fill="white" stroke-width="2"><circle cx="150" cy="292" r="9"/><circle cx="320" cy="112" r="7"/><circle cx="520" cy="112" r="7"/><circle cx="720" cy="112" r="7"/><circle cx="884" cy="112" r="9"/></g>
-    <g fill="#1361b9"><circle cx="150" cy="291.4" r="5"/><circle cx="320" cy="231.4" r="6"/><circle cx="520" cy="231.4" r="6"/><circle cx="720" cy="231.4" r="6"/><circle cx="884" cy="112" r="5"/></g>
-    <g text-anchor="middle"><text x="520" y="101">1.26006</text><text x="520" y="178" fill="#99420c" font-weight="bold">0.19906 BTC 부족</text><text x="520" y="258" fill="#1361b9">1.061</text><text x="884" y="144" fill="#1361b9">1.260</text><text x="150" y="274" fill="#1361b9">0.961</text>
-    <text x="150" y="363">매수 전</text><text x="320" y="363">부분 체결</text><text x="520" y="363">주문 만료</text><text x="720" y="363">재주문 접수</text><text x="884" y="363">체결 완료</text></g>
-    <text x="28" y="396" font-size="14" fill="#566478">Binance 선물 모의 거래 · 가로축은 경과 시간이 아닌 주문 처리 순서입니다.</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="504" viewBox="0 0 1120 504" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" role="img" aria-labelledby="t1 d1">
+<title id="t1">체결 폭주 시 시간 경과별 목표 수렴과 단일 주문 따라잡기</title>
+<desc id="d1">좌측은 마지막 HL 체결 후 100ms에서 2초까지 목표 수량 대비 오차 중앙값의 변화, 우측은 9번째 매도 주문에서 1건·121건·401건 조건의 실제 보유량 수렴 과정이다.</desc>
+<rect x="1" y="1" width="1118" height="502" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="36" y="46" font-size="24" font-weight="700" fill="#0f172a">체결이 폭주해도 목표 포지션으로 빠르게 수렴한다</text>
+<text x="36" y="72" font-size="15" fill="#475569">기준 BTC 가격 경로 · 매수·매도 12개 주문 측정 · 모의 Binance 전량 즉시 체결</text>
+<rect x="32" y="92" width="522" height="360" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="568" y="92" width="520" height="360" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<text x="54" y="122" font-size="16" font-weight="700" fill="#0f172a">① 마지막 체결 후 수량 차이 수렴 (중앙값)</text>
+<text x="54" y="143" font-size="13" fill="#64748b">121건은 250ms, 401건 폭주도 2초 안에 0.69%까지 축소</text>
+<rect x="94" y="380.8" width="402" height="15.2" fill="#ecfdf5"/>
+<text x="321.0" y="373.8" font-size="11.5" font-weight="600" fill="#059669" text-anchor="middle">2% 이내 안정 구간</text>
+<line x1="94" y1="396.0" x2="496" y2="396.0" stroke="#cbd5e1" stroke-width="1"/>
+<text x="84" y="400.0" font-size="12.5" fill="#64748b" text-anchor="end">0%</text>
+<line x1="94" y1="358.0" x2="496" y2="358.0" stroke="#edf2f7" stroke-width="1"/>
+<text x="84" y="362.0" font-size="12.5" fill="#64748b" text-anchor="end">5%</text>
+<line x1="94" y1="320.0" x2="496" y2="320.0" stroke="#edf2f7" stroke-width="1"/>
+<text x="84" y="324.0" font-size="12.5" fill="#64748b" text-anchor="end">10%</text>
+<line x1="94" y1="282.0" x2="496" y2="282.0" stroke="#edf2f7" stroke-width="1"/>
+<text x="84" y="286.0" font-size="12.5" fill="#64748b" text-anchor="end">15%</text>
+<line x1="94" y1="244.0" x2="496" y2="244.0" stroke="#edf2f7" stroke-width="1"/>
+<text x="84" y="248.0" font-size="12.5" fill="#64748b" text-anchor="end">20%</text>
+<line x1="94" y1="206.0" x2="496" y2="206.0" stroke="#edf2f7" stroke-width="1"/>
+<text x="84" y="210.0" font-size="12.5" fill="#64748b" text-anchor="end">25%</text>
+<line x1="94" y1="168.0" x2="496" y2="168.0" stroke="#edf2f7" stroke-width="1"/>
+<text x="84" y="172.0" font-size="12.5" fill="#64748b" text-anchor="end">30%</text>
+<line x1="94.0" y1="168" x2="94.0" y2="396" stroke="#f1f5f9" stroke-width="1"/>
+<text x="94.0" y="418" font-size="13" font-weight="600" fill="#475569" text-anchor="middle">100ms</text>
+<line x1="194.5" y1="168" x2="194.5" y2="396" stroke="#f1f5f9" stroke-width="1"/>
+<text x="194.5" y="418" font-size="13" font-weight="600" fill="#475569" text-anchor="middle">250ms</text>
+<line x1="295.0" y1="168" x2="295.0" y2="396" stroke="#f1f5f9" stroke-width="1"/>
+<text x="295.0" y="418" font-size="13" font-weight="600" fill="#475569" text-anchor="middle">500ms</text>
+<line x1="395.5" y1="168" x2="395.5" y2="396" stroke="#f1f5f9" stroke-width="1"/>
+<text x="395.5" y="418" font-size="13" font-weight="600" fill="#475569" text-anchor="middle">1초</text>
+<line x1="496.0" y1="168" x2="496.0" y2="396" stroke="#f1f5f9" stroke-width="1"/>
+<text x="496.0" y="418" font-size="13" font-weight="600" fill="#475569" text-anchor="middle">2초</text>
+<polyline points="94.0,197.7 194.5,227.7 295.0,297.7 395.5,377.6 496.0,390.8" fill="none" stroke="#dc2626" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="94.0" cy="197.7" r="4.2" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="194.5" cy="227.7" r="4.2" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="295.0" cy="297.7" r="4.2" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="395.5" cy="377.6" r="4.2" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="496.0" cy="390.8" r="4.2" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+<polyline points="94.0,245.4 194.5,380.6 295.0,387.8 395.5,387.8 496.0,387.8" fill="none" stroke="#d97706" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="94.0" cy="245.4" r="4.2" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="194.5" cy="380.6" r="4.2" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="295.0" cy="387.8" r="4.2" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="395.5" cy="387.8" r="4.2" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="496.0" cy="387.8" r="4.2" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+<polyline points="94.0,382.9 194.5,382.9 295.0,382.9 395.5,382.9 496.0,382.9" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<circle cx="94.0" cy="382.9" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="194.5" cy="382.9" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="295.0" cy="382.9" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="395.5" cy="382.9" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="496.0" cy="382.9" r="3.2" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+<polyline points="94.0,394.9 194.5,394.9 295.0,394.9 395.5,394.9 496.0,394.9" fill="none" stroke="#059669" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="94.0" cy="394.9" r="3.2" fill="#059669" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="194.5" cy="394.9" r="3.2" fill="#059669" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="295.0" cy="394.9" r="3.2" fill="#059669" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="395.5" cy="394.9" r="3.2" fill="#059669" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="496.0" cy="394.9" r="3.2" fill="#059669" stroke="#ffffff" stroke-width="1.5"/>
+<text x="102.0" y="188.7" font-size="12.5" font-weight="700" fill="#dc2626">26.09%</text>
+<text x="305.0" y="289.7" font-size="12" font-weight="700" fill="#dc2626">12.93%</text>
+<text x="399.5" y="365.6" font-size="12" font-weight="700" fill="#dc2626" text-anchor="middle">2.43%</text>
+<text x="504.0" y="394.8" font-size="12.5" font-weight="700" fill="#dc2626" text-anchor="start">0.69%</text>
+<text x="104.0" y="237.4" font-size="12" font-weight="700" fill="#b45309">19.82%</text>
+<text x="200.5" y="368.6" font-size="12" font-weight="700" fill="#b45309" text-anchor="start">2.03%</text>
+<rect x="320" y="164" width="212" height="96" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="330" y1="178" x2="350" y2="178" stroke="#dc2626" stroke-width="3.4" stroke-linecap="round"/>
+<text x="358" y="182" font-size="12" font-weight="600" fill="#334155">401건 연속 (폭주)</text>
+<line x1="330" y1="200" x2="350" y2="200" stroke="#d97706" stroke-width="2.8" stroke-linecap="round"/>
+<text x="358" y="204" font-size="12" font-weight="600" fill="#334155">121건 연속 (고부하)</text>
+<line x1="330" y1="222" x2="350" y2="222" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="5 4"/>
+<text x="358" y="226" font-size="12" font-weight="600" fill="#334155">11건 연속 (1.72%)</text>
+<line x1="330" y1="244" x2="350" y2="244" stroke="#059669" stroke-width="2.6" stroke-linecap="round"/>
+<text x="358" y="248" font-size="12" font-weight="600" fill="#334155">1건 · 11건 50ms (0.15%)</text>
+<text x="590" y="122" font-size="16" font-weight="700" fill="#0f172a">② 단일 주문 확대: 9번째 매도 구간 (−0.129 BTC)</text>
+<text x="590" y="143" font-size="13" fill="#64748b">401건 폭주 시에도 1.4초간 순차 체결해 목표와 0.001 BTC 이내로 일치</text>
+<line x1="636" y1="377.5" x2="1064" y2="377.5" stroke="#edf2f7" stroke-width="1"/>
+<text x="626" y="381.5" font-size="12.5" fill="#64748b" text-anchor="end">0.22</text>
+<line x1="636" y1="328.2" x2="1064" y2="328.2" stroke="#edf2f7" stroke-width="1"/>
+<text x="626" y="332.2" font-size="12.5" fill="#64748b" text-anchor="end">0.26</text>
+<line x1="636" y1="278.9" x2="1064" y2="278.9" stroke="#edf2f7" stroke-width="1"/>
+<text x="626" y="282.9" font-size="12.5" fill="#64748b" text-anchor="end">0.30</text>
+<line x1="636" y1="229.6" x2="1064" y2="229.6" stroke="#edf2f7" stroke-width="1"/>
+<text x="626" y="233.6" font-size="12.5" fill="#64748b" text-anchor="end">0.34</text>
+<line x1="636" y1="180.3" x2="1064" y2="180.3" stroke="#edf2f7" stroke-width="1"/>
+<text x="626" y="184.3" font-size="12.5" fill="#64748b" text-anchor="end">0.38</text>
+<line x1="636" y1="396" x2="1064" y2="396" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="678.8" y1="168" x2="678.8" y2="396" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="678.8" y="418" font-size="13" font-weight="600" fill="#475569" text-anchor="middle">0s</text>
+<line x1="785.8" y1="168" x2="785.8" y2="396" stroke="#f1f5f9" stroke-width="1"/>
+<text x="785.8" y="418" font-size="13" font-weight="600" fill="#475569" text-anchor="middle">+0.5s</text>
+<line x1="892.8" y1="168" x2="892.8" y2="396" stroke="#f1f5f9" stroke-width="1"/>
+<text x="892.8" y="418" font-size="13" font-weight="600" fill="#475569" text-anchor="middle">+1.0s</text>
+<line x1="999.8" y1="168" x2="999.8" y2="396" stroke="#f1f5f9" stroke-width="1"/>
+<text x="999.8" y="418" font-size="13" font-weight="600" fill="#475569" text-anchor="middle">+1.5s</text>
+<text x="684.8" y="181" font-size="11.5" font-weight="600" fill="#64748b">HL 매도 발생</text>
+<path d="M636.0 202.5H657.4V202.5H678.8V360.3H700.2V360.3H721.6V360.3H743.0V360.3H764.4V360.3H785.8V360.3H807.2V360.3H828.6V360.3H850.0V360.3H871.4V360.3H892.8V360.3H914.2V360.3H935.6V360.3H957.0V360.3H978.4V360.3H999.8V360.3H1021.2V360.3H1042.6V360.3H1064.0V360.3H1064.0" fill="none" stroke="#059669" stroke-width="3.2" stroke-linejoin="round"/>
+<path d="M636.0 202.5H657.4V202.5H678.8V229.6H700.2V287.5H721.6V349.2H743.0V360.3H764.4V360.3H785.8V360.3H807.2V360.3H828.6V360.3H850.0V360.3H871.4V360.3H892.8V360.3H914.2V360.3H935.6V360.3H957.0V360.3H978.4V360.3H999.8V360.3H1021.2V360.3H1042.6V360.3H1064.0V360.3H1064.0" fill="none" stroke="#d97706" stroke-width="2.8" stroke-linejoin="round"/>
+<path d="M636.0 202.5H657.4V202.5H678.8V207.4H700.2V221.0H721.6V234.6H743.0V246.9H764.4V259.2H785.8V272.8H807.2V281.4H828.6V293.7H850.0V301.1H871.4V312.2H892.8V322.1H914.2V333.1H935.6V344.2H957.0V354.1H978.4V360.3H999.8V360.3H1021.2V360.3H1042.6V360.3H1064.0V360.3H1064.0" fill="none" stroke="#dc2626" stroke-width="3.4" stroke-linejoin="round"/>
+<path d="M636.0 202.6H657.4V202.6H678.8V361.3H700.2V361.3H721.6V361.3H743.0V361.3H764.4V361.3H785.8V361.3H807.2V361.3H828.6V361.3H850.0V361.3H871.4V361.3H892.8V361.3H914.2V361.3H935.6V361.3H957.0V361.3H978.4V361.3H999.8V361.3H1021.2V361.3H1042.6V361.3H1064.0V361.3H1064.0" fill="none" stroke="#0f172a" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<text x="745.1" y="325.8" font-size="12" font-weight="700" fill="#b45309">121건 (0.3초 수렴)</text>
+<line x1="741.9" y1="322.8" x2="719.5" y2="306.0" stroke="#d97706" stroke-width="1.2"/>
+<text x="884.2" y="251.8" font-size="12" font-weight="700" fill="#dc2626">401건 (1.4초 순차 소화)</text>
+<line x1="880.0" y1="257.3" x2="839.3" y2="291.2" stroke="#dc2626" stroke-width="1.2"/>
+<circle cx="999.8" cy="360.3" r="4.5" fill="#059669" stroke="#ffffff" stroke-width="1.5"/>
+<text x="965.6" y="382.3" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">세 조건 모두 0.234 BTC (+0.38%)</text>
+<rect x="848" y="164" width="208" height="52" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+<line x1="858" y1="178" x2="876" y2="178" stroke="#0f172a" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="882" y="182" font-size="11.5" font-weight="600" fill="#334155">HL 목표</text>
+<line x1="956" y1="178" x2="974" y2="178" stroke="#059669" stroke-width="2.8"/>
+<text x="980" y="182" font-size="11.5" font-weight="600" fill="#334155">1건</text>
+<line x1="858" y1="200" x2="876" y2="200" stroke="#d97706" stroke-width="2.8"/>
+<text x="882" y="204" font-size="11.5" font-weight="600" fill="#334155">121건</text>
+<line x1="956" y1="200" x2="974" y2="200" stroke="#dc2626" stroke-width="2.8"/>
+<text x="980" y="204" font-size="11.5" font-weight="600" fill="#334155">401건</text>
+<text x="36" y="480" font-size="13" fill="#64748b">※ 좌측은 12개 주문의 목표 대비 절대 오차율 중앙값. 우측은 100ms 시계열 실측(1건·121건·401건 모두 0.362 BTC에서 시작).</text>
 </svg>

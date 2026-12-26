@@ -316,3 +316,70 @@ func TestOpenRejectsCorruptCheckpoint(t *testing.T) {
 		t.Fatalf("손상 체크포인트 오류=(%v), want ErrCheckpoint", openErr)
 	}
 }
+
+func TestReplayApplySuccessBeforeCheckpointSaveFailure(t *testing.T) {
+	dir := t.TempDir()
+	recovery, err := Open(dir)
+	if err != nil {
+		t.Fatalf("복구 열기 오류: %v", err)
+	}
+	for _, event := range []Event{
+		{ID: "event-a", Delta: 10},
+		{ID: "event-b", Delta: 5},
+	} {
+		if _, appendErr := recovery.Append(event); appendErr != nil {
+			t.Fatalf("기록 추가 오류: %v", appendErr)
+		}
+	}
+
+	// 체크포인트 임시 파일 자리를 비어 있지 않은 디렉터리로 막아 저장만 실패시킨다.
+	blocker := filepath.Join(dir, checkpointFile+".tmp")
+	if mkdirErr := os.Mkdir(blocker, 0o700); mkdirErr != nil {
+		t.Fatalf("체크포인트 차단 디렉터리 생성 오류: %v", mkdirErr)
+	}
+	if writeErr := os.WriteFile(filepath.Join(blocker, "block"), []byte("x"), 0o600); writeErr != nil {
+		t.Fatalf("체크포인트 차단 파일 작성 오류: %v", writeErr)
+	}
+
+	var firstCalls []string
+	replayErr := recovery.Replay(func(event Event) error {
+		firstCalls = append(firstCalls, event.ID)
+		return nil
+	})
+	if replayErr == nil {
+		t.Fatal("체크포인트 저장 실패가 전달되지 않았습니다")
+	}
+	// event-a 적용은 성공했지만 체크포인트는 저장되지 않아 1번부터 남아 있다.
+	if !equalStrings(firstCalls, []string{"event-a"}) {
+		t.Fatalf("체크포인트 저장 실패 전 적용 사건=%v, want event-a", firstCalls)
+	}
+	if snapshot := recovery.Snapshot(); snapshot.AppliedSeq != 0 || snapshot.Total != 0 || snapshot.Seen != 0 {
+		t.Fatalf("저장 실패 뒤 상태=%+v, want seq=0 total=0 seen=0", snapshot)
+	}
+
+	if removeErr := os.RemoveAll(blocker); removeErr != nil {
+		t.Fatalf("체크포인트 차단 디렉터리 제거 오류: %v", removeErr)
+	}
+	restarted, err := Open(dir)
+	if err != nil {
+		t.Fatalf("중단 뒤 재시작 복구 열기 오류: %v", err)
+	}
+	if snapshot := restarted.Snapshot(); snapshot.AppliedSeq != 0 || snapshot.Total != 0 || snapshot.Seen != 0 {
+		t.Fatalf("재시작 상태=%+v, want seq=0 total=0 seen=0", snapshot)
+	}
+
+	var secondCalls []string
+	if replayErr := restarted.Replay(func(event Event) error {
+		secondCalls = append(secondCalls, event.ID)
+		return nil
+	}); replayErr != nil {
+		t.Fatalf("재시도 재생 오류: %v", replayErr)
+	}
+	// 경계: 적용 성공 뒤 체크포인트 저장 전 중단이면 같은 사건이 다음 실행에서 다시 호출된다.
+	if !equalStrings(secondCalls, []string{"event-a", "event-b"}) {
+		t.Fatalf("재시도 적용 사건=%v, want event-a, event-b", secondCalls)
+	}
+	if snapshot := restarted.Snapshot(); snapshot.AppliedSeq != 2 || snapshot.Total != 15 || snapshot.Seen != 2 {
+		t.Fatalf("재시도 뒤 상태=%+v, want seq=2 total=15 seen=2", snapshot)
+	}
+}

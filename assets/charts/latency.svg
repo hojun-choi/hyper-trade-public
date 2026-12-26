@@ -1,10 +1,95 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="357" viewBox="0 0 960 357" fill="#172335" font-size="17" font-family="sans-serif">
-<title>체결을 보낸 시점부터 Coinone 대역이 주문을 받기까지</title><rect width="960" height="357" fill="white"/><text x="24" y="36" font-weight="bold" font-size="22">Coinone 주문 수신 지연</text>
-<g fill="#536779" font-size="16"><text x="24" y="77">배경 건/초</text><text x="123" y="77">0ms</text><text x="261" y="77">2</text><text x="391" y="77">4</text><text x="521" y="77">6</text><text x="651" y="77">8</text><text x="781" y="77">10</text><text x="852" y="77">p99</text></g>
-<g stroke="#d8e0e7"><path d="M136 88V301M266 88V301M396 88V301M526 88V301M656 88V301M786 88V301"/></g>
-<g text-anchor="end"><text x="99" y="117">0</text><text x="99" y="160">100</text><text x="99" y="203">1,000</text><text x="99" y="246">5,000</text><text x="99" y="289">10,000</text></g>
-<path stroke="#a9bac9" stroke-width="2" d="M457.2 111H618.9M441.2 154H620.8M442.6 197H595M454.6 240H666.3M433.2 283H621.7"/>
-<g fill="#29619e"><circle cx="457.2" cy="111" r="6"/><circle cx="441.2" cy="154" r="6"/><circle cx="442.6" cy="197" r="6"/><circle cx="454.6" cy="240" r="6"/><circle cx="433.2" cy="283" r="6"/><circle cx="595" cy="30" r="6"/><text x="607" y="36">p50</text></g>
-<g fill="#137155"><rect x="559.7" y="106" width="10" height="10"/><rect x="528.1" y="149" width="10" height="10"/><rect x="534.5" y="192" width="10" height="10"/><rect x="583.9" y="235" width="10" height="10"/><rect x="560.8" y="278" width="10" height="10"/><rect x="686" y="25" width="10" height="10"/><text x="703" y="36">p95</text></g>
-<g fill="#954219"><path d="M619 104l7 7-7 7-7-7ZM621 147l7 7-7 7-7-7ZM595 190l7 7-7 7-7-7ZM666 233l7 7-7 7-7-7ZM622 276l7 7-7 7-7-7ZM791 23l7 7-7 7-7-7Z"/><text x="806" y="36">p99</text><text x="841" y="117">7.43ms</text><text x="841" y="160">7.46ms</text><text x="841" y="203">7.06ms</text><text x="841" y="246">8.16ms</text><text x="841" y="289">7.47ms</text></g>
-<text x="24" y="338" fill="#536779" font-size="16">각 조건 100건, 1회 측정 · 원천 대역 전송 직전부터 주문 수신까지 · 체결 대기 제외</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="404" viewBox="0 0 1120 404" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" role="img" aria-labelledby="lt ld">
+<title id="lt">실험 1 · 배경 체결 유입량에 따른 Coinone·Binance 주문 도착 지연</title>
+<desc id="ld">5초간 배경 체결을 0건, 5천 건, 5만 건으로 늘렸을 때 Coinone과 Binance 모의 거래소가 추적 신호 100건을 수신하기까지의 p50, p95, p99 지연 시간이다.</desc>
+<rect x="1" y="1" width="1118" height="402" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="36" y="46" font-size="23" font-weight="700" fill="#0f172a">배경 체결이 5만 건으로 늘어도 주문 도착 중앙값은 3ms대다</text>
+<text x="36" y="71" font-size="14.5" fill="#475569">조건당 추적 신호 100건 · 중복 주문 0건 · 양 거래소 100/100건 일치</text>
+<circle cx="806" cy="40" r="6" fill="#059669"/>
+<text x="818" y="45" font-size="13.5" font-weight="700" fill="#334155">p50 (중앙값)</text>
+<rect x="912" y="34" width="12" height="12" rx="2.5" fill="#2563eb"/>
+<text x="930" y="45" font-size="13.5" font-weight="700" fill="#334155">p95</text>
+<polygon points="984,33 991,40 984,47 977,40" fill="#dc2626"/>
+<text x="998" y="45" font-size="13.5" font-weight="700" fill="#334155">p99</text>
+<rect x="32" y="90" width="522" height="260" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="568" y="90" width="520" height="260" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+<text x="54" y="120" font-size="16" font-weight="700" fill="#0f172a">Coinone 모의 거래소</text>
+<text x="520" y="120" font-size="12.5" fill="#64748b" text-anchor="end">단조 시계 기준 (소수 셋째 자리)</text>
+<text x="140" y="148" font-size="12" font-weight="600" fill="#64748b" text-anchor="end">배경 체결 / 5초</text>
+<line x1="152.0" y1="158" x2="152.0" y2="320" stroke="#cbd5e1" stroke-width="1"/>
+<text x="152.0" y="338" font-size="12" fill="#64748b" text-anchor="middle">0</text>
+<line x1="244.0" y1="158" x2="244.0" y2="320" stroke="#edf2f7" stroke-width="1"/>
+<text x="244.0" y="338" font-size="12" fill="#64748b" text-anchor="middle">2</text>
+<line x1="336.0" y1="158" x2="336.0" y2="320" stroke="#edf2f7" stroke-width="1"/>
+<text x="336.0" y="338" font-size="12" fill="#64748b" text-anchor="middle">4</text>
+<line x1="428.0" y1="158" x2="428.0" y2="320" stroke="#edf2f7" stroke-width="1"/>
+<text x="428.0" y="338" font-size="12" fill="#64748b" text-anchor="middle">6</text>
+<line x1="520.0" y1="158" x2="520.0" y2="320" stroke="#edf2f7" stroke-width="1"/>
+<text x="520.0" y="338" font-size="12" fill="#64748b" text-anchor="middle">8 ms</text>
+<text x="140" y="189" font-size="14" font-weight="700" fill="#1e293b" text-anchor="end">0건</text>
+<line x1="152" y1="184" x2="404.2" y2="184" stroke="#e2e8f0" stroke-width="5" stroke-linecap="round"/>
+<line x1="320.4" y1="184" x2="404.2" y2="184" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>
+<circle cx="320.4" cy="184" r="6.5" fill="#059669" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="372.2" y="178.5" width="11" height="11" rx="2.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+<polygon points="404.2,176.5 411.7,184 404.2,191.5 396.7,184" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+<text x="320.4" y="172" font-size="12.5" font-weight="700" fill="#059669" text-anchor="middle">3.660</text>
+<text x="377.7" y="205" font-size="12" font-weight="700" fill="#2563eb" text-anchor="middle">4.906</text>
+<text x="415.2" y="188.5" font-size="12.5" font-weight="700" fill="#dc2626" text-anchor="start">5.483</text>
+<text x="140" y="245" font-size="14" font-weight="700" fill="#1e293b" text-anchor="end">5,000건</text>
+<line x1="152" y1="240" x2="447.5" y2="240" stroke="#e2e8f0" stroke-width="5" stroke-linecap="round"/>
+<line x1="309.3" y1="240" x2="447.5" y2="240" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>
+<circle cx="309.3" cy="240" r="6.5" fill="#059669" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="374.1" y="234.5" width="11" height="11" rx="2.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+<polygon points="447.5,232.5 455.0,240 447.5,247.5 440.0,240" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+<text x="309.3" y="228" font-size="12.5" font-weight="700" fill="#059669" text-anchor="middle">3.420</text>
+<text x="379.6" y="261" font-size="12" font-weight="700" fill="#2563eb" text-anchor="middle">4.948</text>
+<text x="458.5" y="244.5" font-size="12.5" font-weight="700" fill="#dc2626" text-anchor="start">6.423</text>
+<text x="140" y="301" font-size="14" font-weight="700" fill="#1e293b" text-anchor="end">50,000건</text>
+<line x1="152" y1="296" x2="479.0" y2="296" stroke="#e2e8f0" stroke-width="5" stroke-linecap="round"/>
+<line x1="316.4" y1="296" x2="479.0" y2="296" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>
+<circle cx="316.4" cy="296" r="6.5" fill="#059669" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="405.0" y="290.5" width="11" height="11" rx="2.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+<polygon points="479.0,288.5 486.5,296 479.0,303.5 471.5,296" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+<text x="316.4" y="284" font-size="12.5" font-weight="700" fill="#059669" text-anchor="middle">3.574</text>
+<text x="410.5" y="317" font-size="12" font-weight="700" fill="#2563eb" text-anchor="middle">5.619</text>
+<text x="490.0" y="300.5" font-size="12.5" font-weight="700" fill="#dc2626" text-anchor="start">7.108</text>
+<text x="590" y="120" font-size="16" font-weight="700" fill="#0f172a">Binance 모의 거래소</text>
+<text x="1056" y="120" font-size="12.5" fill="#64748b" text-anchor="end">1ms 해상도 시계 기준</text>
+<text x="676" y="148" font-size="12" font-weight="600" fill="#64748b" text-anchor="end">배경 체결 / 5초</text>
+<line x1="688.0" y1="158" x2="688.0" y2="320" stroke="#cbd5e1" stroke-width="1"/>
+<text x="688.0" y="338" font-size="12" fill="#64748b" text-anchor="middle">0</text>
+<line x1="780.0" y1="158" x2="780.0" y2="320" stroke="#edf2f7" stroke-width="1"/>
+<text x="780.0" y="338" font-size="12" fill="#64748b" text-anchor="middle">2</text>
+<line x1="872.0" y1="158" x2="872.0" y2="320" stroke="#edf2f7" stroke-width="1"/>
+<text x="872.0" y="338" font-size="12" fill="#64748b" text-anchor="middle">4</text>
+<line x1="964.0" y1="158" x2="964.0" y2="320" stroke="#edf2f7" stroke-width="1"/>
+<text x="964.0" y="338" font-size="12" fill="#64748b" text-anchor="middle">6</text>
+<line x1="1056.0" y1="158" x2="1056.0" y2="320" stroke="#edf2f7" stroke-width="1"/>
+<text x="1056.0" y="338" font-size="12" fill="#64748b" text-anchor="middle">8 ms</text>
+<text x="676" y="189" font-size="14" font-weight="700" fill="#1e293b" text-anchor="end">0건</text>
+<line x1="688" y1="184" x2="918.0" y2="184" stroke="#e2e8f0" stroke-width="5" stroke-linecap="round"/>
+<line x1="826.0" y1="184" x2="918.0" y2="184" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>
+<circle cx="826.0" cy="184" r="6.5" fill="#059669" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="912.5" y="178.5" width="11" height="11" rx="2.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+<polygon points="918.0,176.5 925.5,184 918.0,191.5 910.5,184" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+<text x="826.0" y="172" font-size="12.5" font-weight="700" fill="#059669" text-anchor="middle">3</text>
+<text x="930.0" y="188.5" font-size="12.5" font-weight="700" fill="#dc2626" text-anchor="start">p95·p99: 5</text>
+<text x="676" y="245" font-size="14" font-weight="700" fill="#1e293b" text-anchor="end">5,000건</text>
+<line x1="688" y1="240" x2="964.0" y2="240" stroke="#e2e8f0" stroke-width="5" stroke-linecap="round"/>
+<line x1="826.0" y1="240" x2="964.0" y2="240" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>
+<circle cx="826.0" cy="240" r="6.5" fill="#059669" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="912.5" y="234.5" width="11" height="11" rx="2.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+<polygon points="964.0,232.5 971.5,240 964.0,247.5 956.5,240" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+<text x="826.0" y="228" font-size="12.5" font-weight="700" fill="#059669" text-anchor="middle">3</text>
+<text x="918.0" y="261" font-size="12" font-weight="700" fill="#2563eb" text-anchor="middle">5</text>
+<text x="975.0" y="244.5" font-size="12.5" font-weight="700" fill="#dc2626" text-anchor="start">6</text>
+<text x="676" y="301" font-size="14" font-weight="700" fill="#1e293b" text-anchor="end">50,000건</text>
+<line x1="688" y1="296" x2="1010.0" y2="296" stroke="#e2e8f0" stroke-width="5" stroke-linecap="round"/>
+<line x1="826.0" y1="296" x2="1010.0" y2="296" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>
+<circle cx="826.0" cy="296" r="6.5" fill="#059669" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="958.5" y="290.5" width="11" height="11" rx="2.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>
+<polygon points="1010.0,288.5 1017.5,296 1010.0,303.5 1002.5,296" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+<text x="826.0" y="284" font-size="12.5" font-weight="700" fill="#059669" text-anchor="middle">3</text>
+<text x="964.0" y="317" font-size="12" font-weight="700" fill="#2563eb" text-anchor="middle">6</text>
+<text x="1021.0" y="300.5" font-size="12.5" font-weight="700" fill="#dc2626" text-anchor="start">7</text>
+<text x="36" y="382" font-size="13" fill="#64748b">※ 루프백 환경에서 원천 신호 송신 직전부터 모의 거래소 주문 수신까지 측정(거래소 체결 대기 및 외부 네트워크 지연 제외).</text>
+</svg>

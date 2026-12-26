@@ -302,6 +302,91 @@ func TestEndingSurvivesReturnsAndNextCycleFill(t *testing.T) {
 	}
 }
 
+func TestNewFillCombinesResidualImmediatelyAndFollowUpSeparates(t *testing.T) {
+	d := NewDispatcher()
+	if d.Receive(Event{Kind: KindAdjust, Qty: 7, AtMS: 1000}) {
+		t.Fatal("ADJUST 단독으로 계산이 시작되었습니다")
+	}
+	if d.Busy() || d.Pending() || d.Residual() != 7 {
+		t.Fatalf("잔량 대기 상태=(busy=%v pending=%v residual=%d)",
+			d.Busy(), d.Pending(), d.Residual())
+	}
+	if !d.Receive(Event{Kind: KindFill, Qty: -3, AtMS: 1100}) {
+		t.Fatal("새 체결과 잔량의 즉시 합산 판단이 시작되지 않았습니다")
+	}
+	if !d.Busy() || d.Reserved() != 4 || d.Residual() != 0 || d.Pending() {
+		t.Fatalf("즉시 합산 상태=(busy=%v reserved=%d residual=%d pending=%v)",
+			d.Busy(), d.Reserved(), d.Residual(), d.Pending())
+	}
+	if d.Receive(Event{Kind: KindAdjust, Qty: 5, AtMS: 1200}) {
+		t.Fatal("계산 중 ADJUST가 다음 계산을 즉시 시작했습니다")
+	}
+	if d.Receive(Event{Kind: KindFill, Qty: 2, AtMS: 1300}) {
+		t.Fatal("계산 중 새 체결이 다음 계산을 즉시 시작했습니다")
+	}
+	if d.Reserved() != 4 || d.Residual() != 7 || !d.Pending() {
+		t.Fatalf("계산 중 분리 적립 상태=(reserved=%d residual=%d pending=%v)",
+			d.Reserved(), d.Residual(), d.Pending())
+	}
+	if !d.Complete(true, 1400) {
+		t.Fatal("계산 중 분리 적립분의 후속 판단이 시작되지 않았습니다")
+	}
+	if !d.Busy() || d.Reserved() != 7 || d.Residual() != 0 {
+		t.Fatalf("후속 분리 판단 상태=(busy=%v reserved=%d residual=%d)",
+			d.Busy(), d.Reserved(), d.Residual())
+	}
+	if d.Complete(true, 1500) {
+		t.Fatal("후속 판단 뒤 새 신호 없이 계산이 시작되었습니다")
+	}
+}
+
+func TestRestConfirmZeroReturnTriggersOneRejudgement(t *testing.T) {
+	d := NewDispatcher()
+	if d.Receive(Event{Kind: KindFill, Qty: 0, AtMS: 1000}) {
+		t.Fatal("일반 0 수량 체결이 계산을 시작했습니다")
+	}
+	if d.Receive(Event{Kind: KindReturnNormal, Qty: 0, AtMS: 1100}) {
+		t.Fatal("일반 0 정상 반환이 계산을 시작했습니다")
+	}
+	if d.Busy() || d.Pending() || d.Residual() != 0 {
+		t.Fatalf("일반 0 수량 대기 상태=(busy=%v pending=%v residual=%d)",
+			d.Busy(), d.Pending(), d.Residual())
+	}
+	if !d.Receive(Event{Kind: KindRestConfirm, Qty: 0, AtMS: 1200}) {
+		t.Fatal("전량 체결 REST 확정 0 반환이 단회 재판단을 시작하지 않았습니다")
+	}
+	if !d.Busy() || d.Reserved() != 0 || d.Residual() != 0 || d.Pending() {
+		t.Fatalf("REST 확정 시작 상태=(busy=%v reserved=%d residual=%d pending=%v)",
+			d.Busy(), d.Reserved(), d.Residual(), d.Pending())
+	}
+	if d.Complete(true, 1300) {
+		t.Fatal("REST 확정 재판단이 새 신호 없이 반복되었습니다")
+	}
+
+	busy := NewDispatcher()
+	if !busy.Receive(Event{Kind: KindFill, Qty: 10, AtMS: 1000}) {
+		t.Fatal("첫 +10 체결이 계산을 시작하지 않았습니다")
+	}
+	if busy.Receive(Event{Kind: KindRestConfirm, Qty: 0, AtMS: 1100}) {
+		t.Fatal("계산 중 REST 확정이 다음 계산을 즉시 시작했습니다")
+	}
+	if busy.Receive(Event{Kind: KindFill, Qty: 0, AtMS: 1150}) {
+		t.Fatal("일반 0 수량 체결이 다음 계산을 즉시 시작했습니다")
+	}
+	if !busy.Pending() {
+		t.Fatal("계산 중 REST 확정 신호가 보존되지 않았습니다")
+	}
+	if !busy.Complete(true, 1200) {
+		t.Fatal("계산 중 받은 REST 확정의 후속 판단이 시작되지 않았습니다")
+	}
+	if !busy.Busy() || busy.Reserved() != 0 {
+		t.Fatalf("REST 확정 후속 상태=(busy=%v reserved=%d)", busy.Busy(), busy.Reserved())
+	}
+	if busy.Complete(true, 1300) {
+		t.Fatal("REST 확정 후속 판단이 다시 반복되었습니다")
+	}
+}
+
 func TestZeroNetGeneralJudgementStillEnters(t *testing.T) {
 	d := NewDispatcher()
 	if !d.Receive(Event{Kind: KindFill, Qty: 10, AtMS: 1000}) {

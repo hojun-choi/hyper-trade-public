@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 405" width="960" height="405" font-family="sans-serif" fill="#132843" font-size="18" role="img" aria-labelledby="t d">
+<title id="t">현재 수량 비교와 구간 복구</title><desc id="d">저장값이 일치하면 이력을 생략한다. 수동 요청 또는 불일치 시 원천 진입부터 체결을 조회한다. 누락된 매도 3을 확인해 장부를 10에서 7로 보정하되 새 주문은 내지 않는다.</desc>
+<rect width="960" height="405" rx="14" fill="#f5f8fb"/>
+<text x="30" y="43" font-size="23" font-weight="bold">먼저 비교하고, 차이가 나는 구간만 복구한다</text>
+<g fill="#fff" stroke="#c6d5e4"><rect x="28" y="87" width="235" height="179" rx="10"/><rect x="350" y="76" width="579" height="68" rx="10"/><rect x="350" y="171" width="579" height="111" rx="10"/></g>
+<path d="M263 173H307V110H347M307 173V224H347" fill="none" stroke="#5a7087" stroke-width="2"/>
+<path d="M338 104L348 110L338 116M338 218L348 224L338 230" fill="#5a7087"/>
+<g text-anchor="middle"><text x="145" y="131" font-weight="bold">저장값 ↔ 현재값</text><text x="145" y="171">원천과 계좌를</text><text x="145" y="198">각각 비교</text><text x="145" y="239" font-size="15" fill="#5a7087">수량 · 방향 · 관리 범위</text></g>
+<text x="376" y="117" fill="#006c58" font-weight="bold">자동 · 일치</text><text x="578" y="117">전체 이력 생략</text>
+<text x="376" y="204" font-weight="bold" fill="#24569a">불일치 또는 수동 요청</text><text x="604" y="204">원천 최초 진입부터 조회</text>
+<text x="376" y="251" font-weight="bold">저장 10</text><text x="480" y="251">→　누락 매도 3 확인　→</text><text x="730" y="251" fill="#006c58" font-weight="bold">관리 수량 7</text>
+<rect x="28" y="308" width="901" height="68" rx="9" fill="#e2edf8"/>
+<text x="48" y="349" fill="#1b477e" font-weight="bold">재주문 0건</text><text x="193" y="349">이미 체결된 3을 다시 팔지 않는다. 근거가 부족하면 보정도 보류한다.</text></svg>

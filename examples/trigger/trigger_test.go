@@ -14,6 +14,8 @@ func TestEventTriggers(t *testing.T) {
 		{"정상 반환", Event{Kind: KindReturnNormal, Qty: 4}, true},
 		{"정상 반환 음수", Event{Kind: KindReturnNormal, Qty: -4}, true},
 		{"0 정상 반환", Event{Kind: KindReturnNormal, Qty: 0}, false},
+		{"REST 확정 0 반환", Event{Kind: KindRestConfirm, Qty: 0}, true},
+		{"REST 확정 유효 반환", Event{Kind: KindRestConfirm, Qty: 4}, true},
 		{"오류 반환", Event{Kind: KindReturnError, Qty: 4}, false},
 		{"보정", Event{Kind: KindAdjust, Qty: 10}, false},
 		{"미전송 복원", Event{Kind: KindRestore, Qty: 7}, false},

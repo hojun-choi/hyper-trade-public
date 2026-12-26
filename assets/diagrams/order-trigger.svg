@@ -4,6 +4,6 @@
 <g fill="#1e588f"><circle cx="38" cy="44" r="6"/><circle cx="38" cy="114" r="6"/><circle cx="38" cy="189" r="6"/><circle cx="38" cy="265" r="6"/></g>
 <g fill="#fff"><rect x="55" y="29" width="104" height="30"/><rect x="55" y="99" width="104" height="30"/><rect x="55" y="174" width="104" height="30"/><rect x="55" y="250" width="104" height="30"/></g>
 <g font-size="16" fill="#45627d"><text x="63" y="50">종료 확인</text><text x="63" y="120">기록만</text><text x="63" y="195">새 신호</text><text x="63" y="271">처리 중</text></g>
-<g font-weight="bold"><text x="195" y="50">전량 종료 또는 반전</text><text x="195" y="120">ADJUST · 미전송 복원</text><text x="195" y="195">FILL · 정상 미체결 반환</text><text x="195" y="271">앞 계산 또는 전송과 겹침</text></g>
+<g font-weight="bold"><text x="195" y="50">전량 종료 또는 반전</text><text x="195" y="120">원천 보정 · 미전송 복원</text><text x="195" y="195">원천 체결 · REST 체결 확정</text><text x="195" y="271">앞 계산 또는 전송과 겹침</text></g>
 <text x="550" y="50">기존 주기의 종료를 우선 처리</text><text x="550" y="120">잔량을 보존하고 신호 순번은 유지</text><text x="550" y="195">계좌가 준비된 유휴 상태면 즉시 판단</text><text x="550" y="260">앞 처리 종료 시 미처리 신호 확인</text><text x="550" y="287">직전 1초 안이면 순량으로 한 번 판단</text>
 <text x="38" y="335" fill="#526579" font-size="16">판단을 시작해도 순량이 0이거나 주문 조건이 맞지 않으면 주문을 내지 않습니다.</text></svg>

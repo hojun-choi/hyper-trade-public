@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-26",
+  "environment": "Linux amd64 / Go 1.26.8 / PostgreSQL 18.7 / Node 26.12.1",
+  "control": {
+    "boundary": "in-process Go control paths with simulated dependencies; no external exchange or polling wait",
+    "duringSizing": {"runs":10, "eventsPerRun":5, "qtyPerEvent":"0.1", "followUpOrdersPerRun":1, "followUpQty":"0.5", "missingEvents":0, "remainingDelta":"0"},
+    "previousOrderUnknown": {"runs":30, "priorQty":"0.1", "newQty":"0.3", "newOrders":30, "priorReturns":0, "toSubmitMedianMs":0.6015, "toSubmitP95Ms":0.991},
+    "settlement": [
+      {"runs":5, "order":100, "ws":50, "reservedAtWS":100, "rest":40, "adjustment":-10, "used":40, "reserved":0, "available":60, "returned":60, "extraReturnsOnReplay":0},
+      {"runs":5, "order":100, "ws":30, "reservedAtWS":100, "rest":40, "adjustment":10, "used":40, "reserved":0, "available":60, "returned":60, "extraReturnsOnReplay":0}
+    ],
+    "recovery": {
+      "warmupsPerCase":3,
+      "match":{"runs":50, "rangeCallsPerRun":0, "orders":0, "p50Ms":0.081988, "p95Ms":0.243560},
+      "mismatch":{"runs":50, "rangeCallsPerRun":1, "sourceAdjustmentsPerRun":1, "orders":0, "p50Ms":0.199785, "p95Ms":0.434960},
+      "manualExit":{"runs":50, "ordersBeforeHistoryCompletion":50, "toSubmitP50Ms":0.302224, "toSubmitP95Ms":0.610549}
+    }
+  }
+}
