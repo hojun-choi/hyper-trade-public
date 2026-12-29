@@ -1,14 +1,79 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" width="960" height="340" font-family="sans-serif" font-size="18" fill="#152a41" role="img" aria-labelledby="t d">
-<title id="t">주문 100의 잠정 체결과 최종 확정</title>
-<desc id="d">WS로 50을 관측한 시점에는 전액 예약 상태다. REST 종결 누계가 40이면 10만큼 포지션을 줄이고 미사용분 60을 돌려준다.</desc>
-<rect width="960" height="340" rx="14" fill="#f5f8fb"/>
-<text x="32" y="42" font-size="23" font-weight="bold">WS에서 본 50은 이미 예약한 100에 포함된다</text>
-<g stroke="#d4dfe9"><path d="M32 101H928 M32 164H928 M32 226H928"/></g>
-<rect x="24" y="228" width="912" height="62" rx="6" fill="#e0f4ef"/>
-<g font-size="16" fill="#53647a"><text x="34" y="84">주문 상태</text><text x="320" y="84">포지션</text><text x="588" y="84">가용 · 예약 · 확정 사용</text></g>
-<g font-weight="bold"><text x="34" y="140">① 매수 주문 접수</text><text x="34" y="202">② WS 체결 알림</text><text x="34" y="266">③ REST 종결 확인</text></g>
-<g><text x="320" y="140">0</text><text x="320" y="202">50　잠정</text><text x="320" y="266" fill="#00644f" font-weight="bold">40　확정 (−10)</text></g>
-<g fill="#925023"><rect x="588" y="114" width="330" height="36" rx="5"/><rect x="588" y="176" width="330" height="36" rx="5"/></g>
-<rect x="588" y="240" width="198" height="36" rx="5" fill="#007c65"/><rect x="786" y="240" width="132" height="36" rx="5" fill="#2558a1"/>
-<g fill="white" text-anchor="middle" font-weight="bold"><text x="753" y="139">예약 100</text><text x="753" y="201">예약 100</text><text x="687" y="265">가용 60</text><text x="852" y="265">사용 40</text></g>
-<text x="32" y="320" font-size="16" fill="#405570">포지션 보정 = 40 − 50 = −10</text><text x="588" y="320" font-size="16" fill="#00644f">미체결 반환 = 100 − 40 = 60</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="395" viewBox="0 0 1040 395" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" role="img" aria-labelledby="ct cd">
+<title id="ct">WS 체결 알림과 REST 확정 시점에 따른 포지션·자금·Delta 반영 시점</title>
+<desc id="cd">100을 예약한 매수 주문에서 WS 체결 알림 40이 도착하면 포지션 캐시만 40으로 즉시 반영하고 계좌 자금과 누적 Delta는 변경하지 않는다. 이후 직렬 REST 확인에서 실제 체결 60과 잔여 40 취소가 확정되면 포지션 누락분 +20 보정, 확정 사용 60과 가용 반환 40, 미체결 Delta +40 반환을 한 번에 적용한다.</desc>
+<rect x="1" y="1" width="1038" height="393" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+<defs>
+  <marker id="am" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0.8L6.5 3.5 0 6.2z" fill="#94a3b8"/></marker>
+</defs>
+
+<text x="36" y="42" font-size="19" font-weight="700" fill="#0f172a">언제 무엇을 반영하는가 — WS는 포지션만, REST가 자금과 Delta를 확정한다</text>
+<text x="36" y="64" font-size="13" fill="#64748b">예시 · 100 예약 매수 주문 → WS 체결 40만 수신(일부 누락) → 직렬 REST에서 실제 체결 60·잔여 40 취소 확정</text>
+
+<!-- Timeline Column Headers -->
+<text x="44" y="108" font-size="12.5" font-weight="700" fill="#64748b">반영 대상</text>
+
+<rect x="206" y="84" width="224" height="38" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="318" y="108" font-size="13" font-weight="700" fill="#1e293b" text-anchor="middle">① 주문 접수 (100)</text>
+
+<line x1="430" y1="103" x2="466" y2="103" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#am)"/>
+
+<rect x="468" y="84" width="234" height="38" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="585" y="108" font-size="13" font-weight="700" fill="#1e293b" text-anchor="middle">② WS 체결 알림 (40 수신)</text>
+
+<line x1="702" y1="103" x2="738" y2="103" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#am)"/>
+
+<rect x="740" y="84" width="264" height="38" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4"/>
+<text x="872" y="108" font-size="13" font-weight="700" fill="#1e3a8a" text-anchor="middle">③ REST 종결 확정 (60 체결)</text>
+
+<line x1="36" y1="136" x2="1004" y2="136" stroke="#e2e8f0" stroke-width="1"/>
+
+<!-- Row 1: Position Cache -->
+<text x="44" y="172" font-size="14" font-weight="700" fill="#0f172a">포지션 캐시</text>
+<text x="44" y="191" font-size="11.5" fill="#64748b">실시간 보유량</text>
+
+<rect x="206" y="148" width="224" height="58" rx="7" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="318" y="175" font-size="13" fill="#64748b" text-anchor="middle">보유 0</text>
+<text x="318" y="194" font-size="11.5" fill="#94a3b8" text-anchor="middle">체결 대기</text>
+
+<rect x="468" y="148" width="234" height="58" rx="7" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4"/>
+<text x="585" y="173" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="middle">● 즉시 반영 → 40 (잠정)</text>
+<text x="585" y="193" font-size="11.5" fill="#1e40af" text-anchor="middle">반응 속도 확보</text>
+
+<rect x="740" y="148" width="264" height="58" rx="7" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4"/>
+<text x="872" y="173" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="middle">● 누락분 +20 보정 → 60 확정</text>
+<text x="872" y="193" font-size="11.5" fill="#1e40af" text-anchor="middle">adjustment = REST 60 − WS 40</text>
+
+<!-- Row 2: Account Capital -->
+<text x="44" y="246" font-size="14" font-weight="700" fill="#0f172a">계좌 자금</text>
+<text x="44" y="265" font-size="11.5" fill="#64748b">예약 · 사용 · 가용</text>
+
+<rect x="206" y="222" width="224" height="58" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="318" y="248" font-size="13" font-weight="700" fill="#1e293b" text-anchor="middle">● 전액 예약 100</text>
+<text x="318" y="267" font-size="11.5" fill="#64748b" text-anchor="middle">가용 0 · 사용 0</text>
+
+<rect x="468" y="222" width="234" height="58" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="585" y="248" font-size="13" fill="#64748b" text-anchor="middle">변경 없음 (예약 100 유지)</text>
+<text x="585" y="267" font-size="11.5" fill="#94a3b8" text-anchor="middle">WS 40은 이미 예약 100에 포함</text>
+
+<rect x="740" y="222" width="264" height="58" rx="7" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4"/>
+<text x="872" y="248" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="middle">● 정산 → 사용 60 · 가용 반환 40</text>
+<text x="872" y="267" font-size="11.5" fill="#1e40af" text-anchor="middle">예약 100 → 0 일괄 해소</text>
+
+<!-- Row 3: Delta Ledger -->
+<text x="44" y="320" font-size="14" font-weight="700" fill="#0f172a">누적 Delta</text>
+<text x="44" y="339" font-size="11.5" fill="#64748b">원천 미처리 잔량</text>
+
+<rect x="206" y="296" width="224" height="58" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="318" y="322" font-size="13" font-weight="700" fill="#1e293b" text-anchor="middle">● 주문 몫 100 배정</text>
+<text x="318" y="341" font-size="11.5" fill="#64748b" text-anchor="middle">장부에서 차감 · 격리</text>
+
+<rect x="468" y="296" width="234" height="58" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="585" y="322" font-size="13" fill="#64748b" text-anchor="middle">변경 없음 (대기)</text>
+<text x="585" y="341" font-size="11.5" fill="#94a3b8" text-anchor="middle">WS 시점에 조기 반환 금지</text>
+
+<rect x="740" y="296" width="264" height="58" rx="7" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4"/>
+<text x="872" y="322" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="middle">● 미체결 +40 단회 반환</text>
+<text x="872" y="341" font-size="11.5" fill="#1e40af" text-anchor="middle">동일 결과 재수신 시 추가 반환 0건</text>
+
+<text x="36" y="378" font-size="12" fill="#64748b">※ 반대로 WS가 과다 보고된 경우에도 REST 기준으로 음수(−) 보정되며, 최초 REST 확인 중에는 정기 재조회가 개입하지 않는다.</text>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="340" viewBox="0 0 1040 340" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" role="img" aria-labelledby="st sd">
+<title id="st">거래소 API 제약 차이에 따른 최종 정산 기준 분리</title>
+<desc id="sd">Binance 선물은 reduceOnly 시장가로 전량 청산이 가능하므로 실제 포지션 0일 때만 확정한다. Coinone 현물은 전량 매도에도 최소 주문 제약이 남아 있어, 근거와 최소 미달 증명이 완비된 소액 잔량은 미처리 보유로 분리하고 매도분 기준으로 즉시 확정한다.</desc>
+<rect x="1" y="1" width="1038" height="338" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+
+<text x="36" y="44" font-size="19" font-weight="700" fill="#0f172a">거래소 청산 API 제약에 맞춰 최종 정산의 잔량 기준을 분리했다</text>
+
+<!-- Left: Binance Futures -->
+<rect x="36" y="72" width="468" height="194" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="58" y="102" font-size="14.5" font-weight="700" fill="#0f172a">Binance USDS-M 선물</text>
+<text x="58" y="124" font-size="12" fill="#64748b">reduceOnly 시장가는 MIN_NOTIONAL 면제 → 전량 청산 가능</text>
+<line x1="58" y1="138" x2="482" y2="138" stroke="#e2e8f0"/>
+
+<text x="58" y="166" font-size="13" font-weight="700" fill="#1e293b">실제 포지션 = 0</text>
+<text x="196" y="166" font-size="12.5" fill="#475569">체결·수수료·펀딩 완비 시 즉시 정산 확정</text>
+
+<text x="58" y="200" font-size="13" font-weight="700" fill="#64748b">미청산 잔량 존재</text>
+<text x="196" y="200" font-size="12.5" fill="#64748b">예외 미허용 · 정산 대기 보류 (통계 미반영)</text>
+
+<text x="58" y="242" font-size="12" fill="#64748b">• 선물 포지션 잔량을 소액 잔량으로 오인해 조기 확정하지 않음</text>
+
+<!-- Right: Coinone Spot -->
+<rect x="536" y="72" width="468" height="194" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="558" y="102" font-size="14.5" font-weight="700" fill="#1e3a8a">Coinone 현물</text>
+<text x="558" y="124" font-size="12" fill="#475569">전량 시장가 매도에도 최소 금액·수량 제약 유지 → 소액 잔량 매도 불가</text>
+<line x1="558" y1="138" x2="982" y2="138" stroke="#e2e8f0"/>
+
+<text x="558" y="166" font-size="13" font-weight="700" fill="#1d4ed8">최소 미달 증명</text>
+<text x="692" y="166" font-size="12.5" fill="#1e293b">소액 잔량 분리 후 매도분 기준 즉시 확정</text>
+
+<text x="558" y="200" font-size="13" font-weight="700" fill="#64748b">증명·근거 부족</text>
+<text x="692" y="200" font-size="12.5" fill="#64748b">추가 매도 가능·원가 불명 시 정산 대기 보류</text>
+
+<text x="558" y="242" font-size="12" fill="#475569">• 확정 후 소액 잔량이 별도 매도돼도 원래 거래 손익은 불변</text>
+
+<!-- Bottom Invariant -->
+<rect x="36" y="282" width="968" height="36" rx="8" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+<text x="520" y="305" font-size="12.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">진입 수수료 풀 보존식: 매도분 차감 수수료 + 미매도 잔량 귀속 수수료 = 전체 진입 수수료 풀 (초과 시 보류)</text>
+</svg>

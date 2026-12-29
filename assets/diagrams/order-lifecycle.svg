@@ -1,7 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="300" viewBox="0 0 960 300" font-family="sans-serif" font-size="18" fill="#172335">
-<title>주문을 다시 보내기 전 확인할 것</title><rect width="960" height="300" fill="white"/>
-<text x="28" y="41" font-weight="bold" font-size="23">응답이 없을 때는 같은 ID를 조회한다</text>
-<g fill="#f3f6f9"><rect x="25" y="130" width="166" height="62"/><rect x="242" y="67" width="245" height="53"/><rect x="242" y="135" width="245" height="53" fill="#fff1e4"/><rect x="242" y="203" width="245" height="53"/></g>
-<path d="M191 161H214V94H242M214 161H242M214 161V229H242M487 94H544M487 161H544M487 229H544" fill="none" stroke="#70859a" stroke-width="2"/>
-<g text-anchor="middle" font-weight="bold"><text x="108" y="168">요청 ID 생성</text><text x="364" y="101">미전송 확정</text><text x="364" y="168" fill="#943f16">송신 뒤 응답 유실</text><text x="364" y="236">주문 접수 확인</text></g>
-<text x="563" y="101">예약 복원 → 다음 판단 허용</text><text x="563" y="168">예약 유지 → 주문 조회 → 결과 확인</text><text x="563" y="236">개별 체결 대조 → 종결 후 잔량 반환</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="340" viewBox="0 0 1040 340" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" role="img" aria-labelledby="lt ld">
+<title id="lt">요청 ID 고정과 응답 유실 격리 기반 주문 생명주기</title>
+<desc id="ld">송신 전 요청 ID를 고정해 송신 전 거절은 예약 복원, 응답 유실은 예약 유지 후 동일 ID 조회, 접수 확인은 직렬 REST 대조로 종결한다. 기존 주문이 미결이어도 새 Delta 주문은 막지 않는다.</desc>
+<rect x="1" y="1" width="1038" height="338" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+<defs>
+  <marker id="am" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0.8L6.5 3.5 0 6.2z" fill="#64748b"/></marker>
+  <marker id="ab" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0.8L6.5 3.5 0 6.2z" fill="#1d4ed8"/></marker>
+</defs>
+
+<text x="36" y="44" font-size="19" font-weight="700" fill="#0f172a">응답을 잃어도 재전송하지 않고, 미결 주문이 새 Delta를 막지 않는다</text>
+
+<!-- Left: Fix ID -->
+<rect x="36" y="124" width="166" height="114" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="119" y="160" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">요청 ID 고정</text>
+<text x="119" y="182" font-size="12" fill="#64748b" text-anchor="middle">Delta 몫 · 자금 예약</text>
+<text x="119" y="204" font-size="12" fill="#475569" text-anchor="middle">거래소 API 송신</text>
+
+<!-- 3 Outcomes -->
+<rect x="260" y="76" width="194" height="58" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="357" y="102" font-size="13.5" font-weight="700" fill="#334155" text-anchor="middle">송신 전 로컬 거절</text>
+<text x="357" y="120" font-size="11.5" fill="#64748b" text-anchor="middle">미전송 확정</text>
+<rect x="504" y="76" width="500" height="58" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="524" y="110" font-size="13" fill="#334155">주문 몫·자금 예약 즉시 복원 → 다음 유효 신호와 합산 대기</text>
+
+<rect x="260" y="152" width="194" height="64" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4"/>
+<text x="357" y="180" font-size="13.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">응답 유실 (UNKNOWN)</text>
+<text x="357" y="199" font-size="11.5" fill="#1e40af" text-anchor="middle">재전송 금지</text>
+<rect x="504" y="152" width="500" height="64" rx="8" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.2"/>
+<text x="524" y="179" font-size="13" font-weight="700" fill="#1e3a8a">예약만 격리한 채 동일 ID 조회 인계 (중복 주문 0건)</text>
+<text x="524" y="200" font-size="12" fill="#1e40af">남은 가용 범위에서 새 Delta 주문 즉시 허용 (30/30건 · 중앙값 0.602ms)</text>
+
+<rect x="260" y="234" width="194" height="58" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="357" y="260" font-size="13.5" font-weight="700" fill="#0f172a" text-anchor="middle">주문 접수 확인</text>
+<text x="357" y="278" font-size="11.5" fill="#64748b" text-anchor="middle">단일 직렬 REST 경로</text>
+<rect x="504" y="234" width="500" height="58" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="524" y="268" font-size="13" fill="#334155">상세·체결 REST 직렬 대조 → 1회 확정 (최초 확인 중 정기 재조회 비개입)</text>
+
+<!-- Connectors -->
+<path d="M202 152 H232 V105 H258" fill="none" stroke="#94a3b8" stroke-width="1.3" marker-end="url(#am)"/>
+<path d="M202 184 H258" fill="none" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#ab)"/>
+<path d="M202 216 H232 V263 H258" fill="none" stroke="#64748b" stroke-width="1.3" marker-end="url(#am)"/>
+<line x1="454" y1="105" x2="502" y2="105" stroke="#94a3b8" stroke-width="1.3" marker-end="url(#am)"/>
+<line x1="454" y1="184" x2="502" y2="184" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#ab)"/>
+<line x1="454" y1="263" x2="502" y2="263" stroke="#64748b" stroke-width="1.3" marker-end="url(#am)"/>
+
+<text x="36" y="320" font-size="12" fill="#64748b">※ 조회에서 보이지 않는다는 이유만으로 미전송을 단정하지 않고, 주문 단위로 몫과 예약을 분리해 정합성을 지킨다.</text>
+</svg>

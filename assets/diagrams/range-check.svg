@@ -1,13 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 405" width="960" height="405" font-family="sans-serif" fill="#132843" font-size="18" role="img" aria-labelledby="t d">
-<title id="t">현재 수량 비교와 구간 복구</title><desc id="d">저장값이 일치하면 이력을 생략한다. 수동 요청 또는 불일치 시 원천 진입부터 체결을 조회한다. 누락된 매도 3을 확인해 장부를 10에서 7로 보정하되 새 주문은 내지 않는다.</desc>
-<rect width="960" height="405" rx="14" fill="#f5f8fb"/>
-<text x="30" y="43" font-size="23" font-weight="bold">먼저 비교하고, 차이가 나는 구간만 복구한다</text>
-<g fill="#fff" stroke="#c6d5e4"><rect x="28" y="87" width="235" height="179" rx="10"/><rect x="350" y="76" width="579" height="68" rx="10"/><rect x="350" y="171" width="579" height="111" rx="10"/></g>
-<path d="M263 173H307V110H347M307 173V224H347" fill="none" stroke="#5a7087" stroke-width="2"/>
-<path d="M338 104L348 110L338 116M338 218L348 224L338 230" fill="#5a7087"/>
-<g text-anchor="middle"><text x="145" y="131" font-weight="bold">저장값 ↔ 현재값</text><text x="145" y="171">원천과 계좌를</text><text x="145" y="198">각각 비교</text><text x="145" y="239" font-size="15" fill="#5a7087">수량 · 방향 · 관리 범위</text></g>
-<text x="376" y="117" fill="#006c58" font-weight="bold">자동 · 일치</text><text x="578" y="117">전체 이력 생략</text>
-<text x="376" y="204" font-weight="bold" fill="#24569a">불일치 또는 수동 요청</text><text x="604" y="204">원천 최초 진입부터 조회</text>
-<text x="376" y="251" font-weight="bold">저장 10</text><text x="480" y="251">→　누락 매도 3 확인　→</text><text x="730" y="251" fill="#006c58" font-weight="bold">관리 수량 7</text>
-<rect x="28" y="308" width="901" height="68" rx="9" fill="#e2edf8"/>
-<text x="48" y="349" fill="#1b477e" font-weight="bold">재주문 0건</text><text x="193" y="349">이미 체결된 3을 다시 팔지 않는다. 근거가 부족하면 보정도 보류한다.</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="340" viewBox="0 0 1040 340" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" role="img" aria-labelledby="rt rd">
+<title id="rt">저장값 선행 비교와 공통 구간 복구 분기</title>
+<desc id="rd">저널 복원 후 저장 수량과 현재 REST 수량을 먼저 비교한다. 일치하면 전체 이력 조회를 생략하고, 불일치하거나 수동 복구이면 HL 최초 진입 시각부터 구간 체결을 대조해 누락분만 단회 보정한다.</desc>
+<rect x="1" y="1" width="1038" height="338" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+<defs>
+  <marker id="am" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0.8L6.5 3.5 0 6.2z" fill="#64748b"/></marker>
+  <marker id="ab" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0.8L6.5 3.5 0 6.2z" fill="#1d4ed8"/></marker>
+</defs>
+
+<text x="36" y="44" font-size="19" font-weight="700" fill="#0f172a">먼저 비교해 일치하면 생략하고, 차이가 날 때만 구간 체결을 대조한다</text>
+
+<!-- Left: Compare -->
+<rect x="36" y="88" width="218" height="158" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="145" y="124" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">보정 전 선행 비교</text>
+<text x="145" y="150" font-size="12.5" fill="#475569" text-anchor="middle">저널 저장값 ↔ 현재 REST</text>
+<line x1="60" y1="168" x2="230" y2="168" stroke="#e2e8f0"/>
+<text x="145" y="194" font-size="11.5" fill="#64748b" text-anchor="middle">원천 · 계좌 각각 대조</text>
+<text x="145" y="214" font-size="11.5" fill="#64748b" text-anchor="middle">Coinone 개인 보유량 1회 제외</text>
+
+<!-- Top Right: Match -->
+<rect x="314" y="88" width="690" height="64" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="336" y="116" font-size="13.5" font-weight="700" fill="#0f172a">자동 재기동 · 수량 일치</text>
+<text x="538" y="116" font-size="13" fill="#334155">전체 이력 조회 생략 → 즉시 운용 재개 (50/50회 · p50 0.082ms)</text>
+<text x="336" y="138" font-size="12" fill="#64748b">오래된 Delta는 자동 주문하지 않으며, 종료 목표와 직전 1초 내 유효 신호만 점검</text>
+
+<!-- Middle Right: Mismatch -->
+<rect x="314" y="168" width="690" height="78" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4"/>
+<text x="336" y="196" font-size="13.5" font-weight="700" fill="#1e3a8a">불일치 또는 수동 복구</text>
+<text x="538" y="196" font-size="12.5" fill="#1e40af">HL 최초 진입 시각부터 구간 체결 수집 · 체결 ID 기준 단회 보정</text>
+<text x="336" y="226" font-size="12.5" font-weight="700" fill="#1d4ed8">예: 저장 10  →  누락 매도 체결 3 확인  →  관리 수량 7 확정 (재주문 0건 · 50/50회)</text>
+
+<!-- Bottom Bar: Manual Close Priority -->
+<rect x="36" y="268" width="968" height="46" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="56" y="296" font-size="13" font-weight="700" fill="#0f172a">복구 중 수동 종료 접수</text>
+<text x="234" y="296" font-size="12.5" fill="#475569">목표 0 고정 · 관리 수량이 확인되는 즉시 전체 이력 조회 완료 전이라도 청산 전달 (50/50회 · p50 0.302ms)</text>
+
+<!-- Connectors -->
+<path d="M254 140 H284 V120 H312" fill="none" stroke="#64748b" stroke-width="1.4" marker-end="url(#am)"/>
+<path d="M254 192 H284 V207 H312" fill="none" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#ab)"/>
+</svg>

@@ -1,9 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="354" viewBox="0 0 960 354" font-family="sans-serif" font-size="18" fill="#172335">
-<title>한 거래 주기에서 판단을 시작할 조건</title><rect width="960" height="354" fill="#fff"/>
-<g stroke="#7d91a4" fill="none" stroke-width="2"><path d="M38 44V301M38 44H182M38 114H182M38 189H182M38 265H182M470 44H536M470 114H536M470 189H536M470 265H536"/></g>
-<g fill="#1e588f"><circle cx="38" cy="44" r="6"/><circle cx="38" cy="114" r="6"/><circle cx="38" cy="189" r="6"/><circle cx="38" cy="265" r="6"/></g>
-<g fill="#fff"><rect x="55" y="29" width="104" height="30"/><rect x="55" y="99" width="104" height="30"/><rect x="55" y="174" width="104" height="30"/><rect x="55" y="250" width="104" height="30"/></g>
-<g font-size="16" fill="#45627d"><text x="63" y="50">종료 확인</text><text x="63" y="120">기록만</text><text x="63" y="195">새 신호</text><text x="63" y="271">처리 중</text></g>
-<g font-weight="bold"><text x="195" y="50">전량 종료 또는 반전</text><text x="195" y="120">원천 보정 · 미전송 복원</text><text x="195" y="195">원천 체결 · REST 체결 확정</text><text x="195" y="271">앞 계산 또는 전송과 겹침</text></g>
-<text x="550" y="50">기존 주기의 종료를 우선 처리</text><text x="550" y="120">잔량을 보존하고 신호 순번은 유지</text><text x="550" y="195">계좌가 준비된 유휴 상태면 즉시 판단</text><text x="550" y="260">앞 처리 종료 시 미처리 신호 확인</text><text x="550" y="287">직전 1초 안이면 순량으로 한 번 판단</text>
-<text x="38" y="335" fill="#526579" font-size="16">판단을 시작해도 순량이 0이거나 주문 조건이 맞지 않으면 주문을 내지 않습니다.</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="350" viewBox="0 0 1040 350" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" role="img" aria-labelledby="ot od">
+<title id="ot">사건 유형별 주문 트리거 분기와 1초 창 필터</title>
+<desc id="od">사건이 도착하면 종료·반전을 1순위로 처리하고, 일반 사건은 트리거 3종과 상태 갱신 전용으로 나눈다. 앞 주문 처리 중 겹친 신호는 처리 종료 시 1초 이내 수신분만 1회 재판단한다.</desc>
+<rect x="1" y="1" width="1038" height="348" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+<defs>
+  <marker id="am" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0.8L6.5 3.5 0 6.2z" fill="#64748b"/></marker>
+  <marker id="ab" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0.8L6.5 3.5 0 6.2z" fill="#1d4ed8"/></marker>
+</defs>
+
+<text x="36" y="44" font-size="19" font-weight="700" fill="#0f172a">잔량과 트리거를 분리해 종료는 즉시 청산하고, 불시 추격 주문은 막는다</text>
+
+<!-- Incoming -->
+<rect x="36" y="150" width="144" height="72" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="108" y="182" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">사건 수신</text>
+<text x="108" y="202" font-size="11.5" fill="#64748b" text-anchor="middle">체결 · REST · 종료</text>
+
+<!-- Row 1: Priority Close -->
+<rect x="236" y="76" width="768" height="62" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4"/>
+<text x="256" y="103" font-size="13.5" font-weight="700" fill="#1e3a8a">1순위 · 종료 / 반전 / 수동 종료</text>
+<text x="256" y="123" font-size="12.5" fill="#1e40af">1초 제한·복구 대기를 건너뛰고 즉시 전량 청산 (다음 주기 진입으로 덮어쓰기 금지)</text>
+
+<!-- Row 2: Trigger O -->
+<rect x="236" y="154" width="332" height="92" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="256" y="180" font-size="13.5" font-weight="700" fill="#0f172a">트리거 O (판단 개시 3종)</text>
+<text x="256" y="201" font-size="12" fill="#475569">• 원천 공개 체결 · REST 미체결 반환</text>
+<text x="256" y="220" font-size="12" fill="#475569">• REST 최초 전량 체결 확정</text>
+
+<rect x="622" y="154" width="382" height="40" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="640" y="179" font-size="12.5" font-weight="700" fill="#1e293b">유휴 상태 → 합산 순량으로 즉시 주문 판단</text>
+
+<rect x="622" y="206" width="382" height="40" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="640" y="231" font-size="12.5" font-weight="700" fill="#1e293b">처리 중 겹침 → 종료 시 1초 이내 수신분만 재판단</text>
+
+<line x1="568" y1="184" x2="620" y2="174" stroke="#64748b" stroke-width="1.3" marker-end="url(#am)"/>
+<line x1="568" y1="214" x2="620" y2="226" stroke="#64748b" stroke-width="1.3" marker-end="url(#am)"/>
+
+<!-- Row 3: Trigger X -->
+<rect x="236" y="262" width="768" height="58" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="256" y="287" font-size="13.5" font-weight="700" fill="#475569">트리거 X (상태만 기록 · 불시 주문 차단)</text>
+<text x="256" y="307" font-size="12" fill="#64748b">WS 잠정 체결 · 원천 보정(ADJUST) · 잔고 갱신 · 복구 완료 · 미전송 복원 · 중복 수신</text>
+
+<!-- Left connectors -->
+<path d="M180 166 H208 V107 H234" fill="none" stroke="#1d4ed8" stroke-width="1.6" marker-end="url(#ab)"/>
+<path d="M180 186 H234" fill="none" stroke="#64748b" stroke-width="1.4" marker-end="url(#am)"/>
+<path d="M180 206 H208 V291 H234" fill="none" stroke="#94a3b8" stroke-width="1.3" marker-end="url(#am)"/>
+</svg>

@@ -1,8 +1,65 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 280" width="960" height="280" font-family="sans-serif" font-size="17" fill="#172335">
-<title>80만 행에서 선정 후보를 조회한 일곱 번의 측정값</title><rect width="960" height="280" fill="white"/>
-<text x="24" y="38" font-size="22" font-weight="bold">80만 조합 조회 · 7회 왕복 시간</text><text x="24" y="72" fill="#526579">지갑 10만 개, 예열 2회 · 밀리초 단위 확대 축</text>
-<path d="M96 169H896M96 163V176M256 163V176M416 163V176M576 163V176M736 163V176M896 163V176" stroke="#8495a4"/>
-<g text-anchor="middle"><g fill="#536779"><text x="96" y="199">1,438</text><text x="256" y="199">1,440</text><text x="416" y="199">1,442</text><text x="576" y="199">1,444</text><text x="736" y="199">1,446</text><text x="896" y="199">1,448ms</text></g>
-<g fill="#285b88"><circle cx="171.36" cy="148" r="6"/><circle cx="312.32" cy="148" r="6"/><circle cx="647.52" cy="148" r="6"/><circle cx="672.08" cy="127" r="6"/><circle cx="747.2" cy="148" r="6"/><circle cx="772.32" cy="148" r="6"/></g><circle cx="667.6" cy="148" r="7" fill="#98441a"/>
-<text x="667" y="104" fill="#98441a" font-weight="bold">중앙값 1,445.145ms</text></g>
-<text x="24" y="252" fill="#526579">점 하나가 한 번의 실행입니다. 가까운 점은 위로 옮겼습니다. 명단 저장 시간은 제외했습니다.</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="320" viewBox="0 0 1040 320" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" role="img" aria-labelledby="dbt dbd">
+<title id="dbt">80만 조합 후보 선정 쿼리의 7회 왕복 시간과 실행 계획 비용</title>
+<desc id="dbd">지갑 10만 개, 80만 조합에서 400행을 반환한 7회 왕복 중앙값은 1,445.15ms이며, 전체 순차 조회와 27MB 디스크 정렬이 비용의 대부분을 차지한다.</desc>
+<rect x="1" y="1" width="1038" height="318" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+
+<text x="36" y="44" font-size="19" font-weight="700" fill="#0f172a">반환은 400행이지만 80만 조합 전체를 정렬해 중앙값 1,445ms가 걸린다</text>
+<text x="36" y="67" font-size="13" fill="#64748b">지갑 10만 개 · 80만 조합 · 예열 2회 후 7회 왕복 실측 (배치 경로이므로 실시간 주문과 무관)</text>
+
+<!-- Left: 7-run dot plot -->
+<text x="36" y="106" font-size="13.5" font-weight="700" fill="#1e293b">1. 7회 왕복 시간 분포 (ms)</text>
+<!-- Axis 1438..1448 -> x=56..516 (460px, 46px/ms) -->
+<line x1="56" y1="214" x2="516" y2="214" stroke="#cbd5e1" stroke-width="1.5"/>
+<g stroke="#94a3b8" stroke-width="1.2">
+  <line x1="56" y1="209" x2="56" y2="219"/>
+  <line x1="148" y1="209" x2="148" y2="219"/>
+  <line x1="240" y1="209" x2="240" y2="219"/>
+  <line x1="332" y1="209" x2="332" y2="219"/>
+  <line x1="424" y1="209" x2="424" y2="219"/>
+  <line x1="516" y1="209" x2="516" y2="219"/>
+</g>
+<g font-size="11.5" fill="#64748b" text-anchor="middle">
+  <text x="56" y="236">1,438</text>
+  <text x="148" y="236">1,440</text>
+  <text x="240" y="236">1,442</text>
+  <text x="332" y="236">1,444</text>
+  <text x="424" y="236">1,446</text>
+  <text x="516" y="236">1,448 ms</text>
+</g>
+<!-- Median 1445.145 -> 56 + 7.145*46 = 385 -->
+<line x1="385" y1="152" x2="385" y2="214" stroke="#1d4ed8" stroke-width="1.3" stroke-dasharray="3 3"/>
+<text x="385" y="144" font-size="12" font-weight="700" fill="#1d4ed8" text-anchor="middle">중앙값 1,445.15ms</text>
+<!-- Dots: 1438.942(99), 1440.704(180), 1444.894(373), 1445.145(385), 1445.201(387 stacked), 1446.140(430), 1446.454(445) -->
+<circle cx="99" cy="196" r="5.5" fill="#94a3b8"/>
+<circle cx="180" cy="196" r="5.5" fill="#94a3b8"/>
+<circle cx="373" cy="196" r="5.5" fill="#94a3b8"/>
+<circle cx="387" cy="180" r="5.5" fill="#94a3b8"/>
+<circle cx="430" cy="196" r="5.5" fill="#94a3b8"/>
+<circle cx="445" cy="196" r="5.5" fill="#94a3b8"/>
+<circle cx="385" cy="196" r="6.5" fill="#1d4ed8"/>
+<text x="36" y="272" font-size="12" fill="#64748b">최소 1,438.94ms · 최대 1,446.45ms (편차 7.5ms)</text>
+
+<!-- Divider -->
+<line x1="560" y1="96" x2="560" y2="282" stroke="#f1f5f9" stroke-width="1.5"/>
+
+<!-- Right: EXPLAIN breakdown -->
+<text x="592" y="106" font-size="13.5" font-weight="700" fill="#1e293b">2. 실행 계획(EXPLAIN) 누적 비용</text>
+<g font-size="12">
+  <text x="592" y="146" fill="#475569">Seq Scan (80만 행)</text>
+  <rect x="734" y="133" width="22" height="16" rx="3" fill="#cbd5e1"/>
+  <text x="764" y="146" fill="#64748b">136ms</text>
+
+  <text x="592" y="180" fill="#475569">외부 디스크 정렬</text>
+  <rect x="734" y="167" width="94" height="16" rx="3" fill="#94a3b8"/>
+  <text x="836" y="180" font-weight="700" fill="#334155">566ms (27MB)</text>
+
+  <text x="592" y="214" fill="#475569">WindowAgg (순위)</text>
+  <rect x="734" y="201" width="190" height="16" rx="3" fill="#64748b"/>
+  <text x="932" y="214" font-weight="700" fill="#334155">1,143ms</text>
+
+  <text x="592" y="248" font-weight="700" fill="#0f172a">최종 반환 (400행)</text>
+  <rect x="734" y="235" width="264" height="16" rx="3" fill="#1d4ed8"/>
+  <text x="990" y="247" font-size="11" font-weight="700" fill="#ffffff" text-anchor="end">1,598ms</text>
+</g>
+<text x="592" y="280" font-size="12" fill="#64748b">EXPLAIN 실행 1,600.7ms · external merge 27,416 KB</text>
+</svg>

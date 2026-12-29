@@ -1,98 +1,92 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="470" viewBox="0 0 1120 470" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" role="img" aria-labelledby="ct cd">
-<title id="ct">파편화된 업무 판단을 F1~F6 단일 제어자로 통합한 리팩토링 구조</title>
-<desc id="cd">기존에는 주문·복구·종료 판단이 여러 패키지에 흩어져 교차 분기 버그가 반복됐다. 리팩토링 후 모든 업무 판단은 F1~F6 단일 제어자로 모으고 외부 모듈은 순수 실행 기능만 담당하도록 분리했다.</desc>
-<rect x="1" y="1" width="1118" height="468" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="360" viewBox="0 0 1040 360" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" role="img" aria-labelledby="ct cd">
+<title id="ct">파편화된 패키지 구조에서 핵심 흐름 중심 구조로의 전환</title>
+<desc id="cd">기존에는 주문·체결·복구·종료 판단이 여러 패키지에 흩어져 교차 분기 버그가 숨기 쉬웠다. 리팩토링 후 6개 핵심 실거래 흐름의 분기 판단은 하나의 제어 파일에 모으고, 통신·계산·예약·저장 같은 세부 구현만 하위 모듈로 분리했다.</desc>
+<rect x="1" y="1" width="1038" height="358" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
 <defs>
-  <marker id="arr-gray" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 1L7 4 0 7z" fill="#94a3b8"/></marker>
-  <marker id="arr-red" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 1L7 4 0 7z" fill="#dc2626"/></marker>
-  <marker id="arr-blue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 1L7 4 0 7z" fill="#2563eb"/></marker>
+  <marker id="am" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0.8L6.5 3.5 0 6.2z" fill="#64748b"/></marker>
+  <marker id="ab" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0.8L6.5 3.5 0 6.2z" fill="#1d4ed8"/></marker>
 </defs>
-<text x="36" y="46" font-size="23" font-weight="700" fill="#0f172a">판단은 단일 제어자로 모으고, 세부 실행만 모듈로 분리했다</text>
-<text x="36" y="71" font-size="14.5" fill="#475569">조각난 단위 테스트보다 전체 업무 흐름의 가시성을 우선해 사람과 AI 에이전트 모두 분기를 놓치지 않게 정비</text>
-<rect x="32" y="92" width="466" height="332" rx="12" fill="#ffffff" stroke="#fecaca" stroke-width="1.5"/>
-<rect x="32" y="92" width="466" height="44" rx="12" fill="#fef2f2"/>
-<rect x="32" y="122" width="466" height="14" fill="#fef2f2"/>
-<text x="52" y="120" font-size="15.5" font-weight="700" fill="#b91c1c">Before · 모듈별 판단 분산 (숨은 차단·분기 누락)</text>
-<g stroke="#fca5a5" stroke-width="1.2" fill="#fff5f5">
-  <rect x="54" y="158" width="128" height="52" rx="8"/>
-  <rect x="202" y="158" width="128" height="52" rx="8"/>
-  <rect x="350" y="158" width="128" height="52" rx="8"/>
-  <rect x="118" y="246" width="136" height="52" rx="8"/>
-  <rect x="284" y="246" width="136" height="52" rx="8"/>
+
+<text x="36" y="44" font-size="19" font-weight="700" fill="#0f172a">분기 판단은 한 파일에 모으고, 세부 구현만 하위 모듈로 분리했다</text>
+
+<!-- Left: Before -->
+<rect x="36" y="72" width="424" height="252" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="58" y="102" font-size="13.5" font-weight="700" fill="#475569">Before · 패키지별 판단 분산</text>
+
+<g fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2">
+  <rect x="58" y="128" width="112" height="44" rx="6"/>
+  <rect x="192" y="128" width="112" height="44" rx="6"/>
+  <rect x="326" y="128" width="112" height="44" rx="6"/>
+  <rect x="114" y="204" width="124" height="44" rx="6"/>
+  <rect x="264" y="204" width="124" height="44" rx="6"/>
 </g>
-<g text-anchor="middle" fill="#7f1d1d">
-  <text x="118" y="181" font-size="13.5" font-weight="700">dispatch</text>
-  <text x="118" y="199" font-size="11.5" fill="#991b1b">수신 + 자체 보류</text>
-  <text x="266" y="181" font-size="13.5" font-weight="700">strategy</text>
-  <text x="266" y="199" font-size="11.5" fill="#991b1b">산식 + 중복 거절</text>
-  <text x="414" y="181" font-size="13.5" font-weight="700">execution</text>
-  <text x="414" y="199" font-size="11.5" fill="#991b1b">전송 + 상태 차단</text>
-  <text x="186" y="269" font-size="13.5" font-weight="700">reconcile</text>
-  <text x="186" y="287" font-size="11.5" fill="#991b1b">대조 + 임의 덮어쓰기</text>
-  <text x="352" y="269" font-size="13.5" font-weight="700">closing</text>
-  <text x="352" y="287" font-size="11.5" fill="#991b1b">종료 + 별도 진입</text>
+<g text-anchor="middle" font-size="13" font-weight="700" fill="#334155">
+  <text x="114" y="155">dispatch</text>
+  <text x="248" y="155">strategy</text>
+  <text x="382" y="155">execution</text>
+  <text x="176" y="231">reconcile</text>
+  <text x="326" y="231">closing</text>
 </g>
-<g stroke="#ef4444" stroke-width="1.3" stroke-dasharray="4 3" fill="none" opacity="0.7">
-  <path d="M182 184 H200"/>
-  <path d="M330 184 H348"/>
-  <path d="M138 210 L174 244"/>
-  <path d="M266 210 L210 244"/>
-  <path d="M266 210 L332 244"/>
-  <path d="M396 210 L368 244"/>
-  <path d="M254 272 H282"/>
+<g stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 3" fill="none">
+  <path d="M170 150 H192"/>
+  <path d="M304 150 H326"/>
+  <path d="M132 172 L162 204"/>
+  <path d="M248 172 L198 204"/>
+  <path d="M248 172 L304 204"/>
+  <path d="M364 172 L340 204"/>
+  <path d="M238 226 H264"/>
 </g>
-<rect x="52" y="320" width="426" height="86" rx="8" fill="#fef2f2"/>
-<text x="68" y="344" font-size="12.5" font-weight="700" fill="#991b1b">• 조각별 단위 테스트는 통과해도 교차 흐름(복구 중 종료 등)에서 버그 발생</text>
-<text x="68" y="366" font-size="12.5" font-weight="700" fill="#991b1b">• 사람·AI 모두 여러 파일을 오가다 하위 모듈의 숨은 차단 조건을 놓침</text>
-<text x="68" y="388" font-size="12.5" font-weight="700" fill="#991b1b">• 거래소별 예외 분기가 제각각 쌓여 수정할수록 회귀 위험 증가</text>
-<line x1="508" y1="258" x2="548" y2="258" stroke="#2563eb" stroke-width="3.5" marker-end="url(#arr-blue)"/>
-<rect x="562" y="92" width="526" height="332" rx="12" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.5"/>
-<rect x="562" y="92" width="526" height="44" rx="12" fill="#eff6ff"/>
-<rect x="562" y="122" width="526" height="14" fill="#eff6ff"/>
-<text x="582" y="120" font-size="15.5" font-weight="700" fill="#1d4ed8">After · 단일 제어자(판단 집중) + 실행 모듈(순수 기능)</text>
-<rect x="584" y="152" width="482" height="126" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6"/>
-<text x="602" y="176" font-size="14" font-weight="700" fill="#1e3a8a">단일 제어자 (live_trade.go) — 모든 진행·보류·재개·종료 판단 소유</text>
-<g fill="#ffffff" stroke="#93c5fd" stroke-width="1.1">
-  <rect x="600" y="190" width="142" height="34" rx="6"/>
-  <rect x="754" y="190" width="142" height="34" rx="6"/>
-  <rect x="908" y="190" width="142" height="34" rx="6"/>
-  <rect x="600" y="232" width="142" height="34" rx="6"/>
-  <rect x="754" y="232" width="142" height="34" rx="6"/>
-  <rect x="908" y="232" width="142" height="34" rx="6"/>
+<text x="248" y="286" font-size="12.5" fill="#64748b" text-anchor="middle">단위 테스트는 쉽지만, 여러 파일에 걸친</text>
+<text x="248" y="305" font-size="12.5" fill="#64748b" text-anchor="middle">교차 분기(복구 중 종료 등)에서 버그가 숨기 쉬움</text>
+
+<!-- Center Arrow -->
+<line x1="476" y1="198" x2="516" y2="198" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#ab)"/>
+
+<!-- Right: After -->
+<rect x="532" y="72" width="472" height="252" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="554" y="102" font-size="13.5" font-weight="700" fill="#1d4ed8">After · 핵심 흐름 집중 + 세부 구현 분리</text>
+
+<!-- Control Flow Box -->
+<rect x="554" y="120" width="428" height="98" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4"/>
+<text x="572" y="143" font-size="13" font-weight="700" fill="#1e3a8a">핵심 실거래 흐름 제어</text>
+<g fill="#ffffff" stroke="#bfdbfe" stroke-width="1.1">
+  <rect x="570" y="154" width="124" height="24" rx="5"/>
+  <rect x="706" y="154" width="124" height="24" rx="5"/>
+  <rect x="842" y="154" width="124" height="24" rx="5"/>
+  <rect x="570" y="185" width="124" height="24" rx="5"/>
+  <rect x="706" y="185" width="124" height="24" rx="5"/>
+  <rect x="842" y="185" width="124" height="24" rx="5"/>
 </g>
-<g text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e40af">
-  <text x="671" y="211">F1 · 원천 수량 변화</text>
-  <text x="825" y="211">F2 · 신규 거래 진입</text>
-  <text x="979" y="211">F3 · 주문·REST 확정</text>
-  <text x="671" y="253">F4 · 종료·최종 청산</text>
-  <text x="825" y="253">F5 · 공통 구간 복구</text>
-  <text x="979" y="253">F6 · 캐시 기준 정산</text>
+<g text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">
+  <text x="632" y="170">원천 변화 수신</text>
+  <text x="768" y="170">신규 거래 진입</text>
+  <text x="904" y="170">주문 · 확정</text>
+  <text x="632" y="201">종료 · 청산</text>
+  <text x="768" y="201">장애 복구</text>
+  <text x="904" y="201">최종 정산</text>
 </g>
-<g stroke="#2563eb" stroke-width="1.6" fill="none" marker-end="url(#arr-blue)">
-  <line x1="650" y1="278" x2="650" y2="306"/>
-  <line x1="766" y1="278" x2="766" y2="306"/>
-  <line x1="882" y1="278" x2="882" y2="306"/>
-  <line x1="998" y1="278" x2="998" y2="306"/>
+
+<!-- One-way calls -->
+<g stroke="#94a3b8" stroke-width="1.3" fill="none" marker-end="url(#am)">
+  <line x1="608" y1="218" x2="608" y2="244"/>
+  <line x1="714" y1="218" x2="714" y2="244"/>
+  <line x1="822" y1="218" x2="822" y2="244"/>
+  <line x1="928" y1="218" x2="928" y2="244"/>
 </g>
-<rect x="664" y="282" width="322" height="20" rx="10" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
-<text x="825" y="296" font-size="11.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">단방향 호출 · 하위 모듈의 독자적 차단·상태 덮어쓰기 금지</text>
-<g fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2">
-  <rect x="584" y="310" width="112" height="46" rx="7"/>
-  <rect x="706" y="310" width="112" height="46" rx="7"/>
-  <rect x="828" y="310" width="112" height="46" rx="7"/>
-  <rect x="950" y="310" width="116" height="46" rx="7"/>
+
+<!-- Pure execution helpers -->
+<g fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1">
+  <rect x="554" y="246" width="100" height="32" rx="6"/>
+  <rect x="664" y="246" width="100" height="32" rx="6"/>
+  <rect x="774" y="246" width="100" height="32" rx="6"/>
+  <rect x="884" y="246" width="98" height="32" rx="6"/>
 </g>
-<g text-anchor="middle" fill="#334155">
-  <text x="640" y="331" font-size="12.5" font-weight="700">거래소 통신</text>
-  <text x="640" y="347" font-size="11" fill="#64748b">WS · REST 조회</text>
-  <text x="762" y="331" font-size="12.5" font-weight="700">수량 · 산식</text>
-  <text x="762" y="347" font-size="11" fill="#64748b">비례 계산 · 절사</text>
-  <text x="884" y="331" font-size="12.5" font-weight="700">원자적 예약</text>
-  <text x="884" y="347" font-size="11" fill="#64748b">Delta · 슬롯 자금</text>
-  <text x="1008" y="331" font-size="12.5" font-weight="700">영속 저장</text>
-  <text x="1008" y="347" font-size="11" fill="#64748b">저널 · DB 백업</text>
+<g text-anchor="middle" font-size="12" font-weight="700" fill="#334155">
+  <text x="604" y="266">거래소 통신</text>
+  <text x="714" y="266">수량 산식</text>
+  <text x="824" y="266">원자적 예약</text>
+  <text x="933" y="266">저널 · DB</text>
 </g>
-<rect x="584" y="368" width="482" height="38" rx="8" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1"/>
-<text x="825" y="392" font-size="12.5" font-weight="700" fill="#065f46" text-anchor="middle">✓ 한 파일에서 전체 분기 파악 · F1~F6 흐름 단위 통합 검증으로 회귀 차단</text>
-<text x="36" y="450" font-size="13" fill="#64748b">※ 각 흐름(F1~F6)은 문서화된 업무 순서와 1:1로 대응하며, 흐름별 자동 실행 테스트로 실제 주문·잔여 수량·종료 결과를 검증한다.</text>
+
+<text x="768" y="305" font-size="12.5" fill="#475569" text-anchor="middle">사람과 AI 에이전트 모두 한 파일에서 전체 분기를 끝까지 추적</text>
 </svg>

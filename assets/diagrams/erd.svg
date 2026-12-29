@@ -1,7 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 373" width="960" height="373" font-family="sans-serif" fill="#172335" font-size="17">
-<title>거래 주기와 장부의 논리적 관계</title><rect width="960" height="373" fill="white"/><text x="24" y="36" font-weight="bold" font-size="22">거래 주기를 기준으로 주문과 원천 수량을 연결한다</text>
-<g fill="none" stroke="#8296a8" stroke-width="2"><path d="M105 151V216M195 253H361M195 111H458V217M555 252H626V109H700M626 252V298H700M626 202H700"/></g>
-<g fill="#f6f8fb" stroke="#d2dbe4"><rect x="20" y="73" width="175" height="78"/><rect x="20" y="216" width="175" height="78"/><rect x="361" y="216" width="194" height="78" fill="#edf4ff" stroke="#93b5dd"/><rect x="700" y="70" width="239" height="78"/><rect x="700" y="163" width="239" height="78"/><rect x="700" y="259" width="239" height="78"/></g>
-<g text-anchor="middle"><g font-weight="bold"><text x="107" y="104">wallet</text><text x="107" y="247">combo</text><text x="458" y="247">copy_cycle</text><text x="819" y="101">order_intent</text><text x="819" y="194">copy_delta_event</text><text x="819" y="290">capital_claim</text></g>
-<text x="107" y="132">지갑 주소</text><text x="107" y="275">코인 · 방향</text><text x="458" y="275">계좌별 관리 거래</text><text x="819" y="129">개별 주문과 체결 대조</text><text x="819" y="222">원천 수량 변화 · 순번</text><text x="819" y="318">구획별 예약과 사용액</text></g>
-<g font-size="15" fill="#475569"><text x="116" y="189">1 : N</text><text x="211" y="242">1 : N　서로 다른 주기</text><text x="235" y="100">지갑 주소로 원천 확인</text><text x="636" y="99">1 : N</text><text x="636" y="192">1 : N</text><text x="636" y="288">1 : N</text><text x="22" y="354">논리 관계도 · 실제 키와 인덱스는 생략</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="350" viewBox="0 0 1040 350" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" role="img" aria-labelledby="et ed">
+<title id="et">거래 주기(copy_cycle) 중심의 논리적 데이터 모델</title>
+<desc id="ed">지갑(wallet)과 성과 단위(combo) 아래에 계좌별 거래 주기(copy_cycle)를 분리하고, 개별 주문(order_intent), 원천 잔량(copy_delta_event), 자금 예약(capital_claim)을 모두 거래 주기에 연결한다.</desc>
+<rect x="1" y="1" width="1038" height="348" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+
+<text x="36" y="44" font-size="19" font-weight="700" fill="#0f172a">통계 단위(combo)와 거래 주기(copy_cycle)를 분리해 주문·수량·자금을 연결한다</text>
+
+<!-- Left: wallet & combo -->
+<rect x="36" y="84" width="212" height="76" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="142" y="114" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">wallet</text>
+<text x="142" y="138" font-size="12" fill="#64748b" text-anchor="middle">원천 지갑 주소</text>
+
+<line x1="142" y1="160" x2="142" y2="216" stroke="#94a3b8" stroke-width="1.4"/>
+<text x="154" y="192" font-size="11.5" fill="#64748b">1 : N</text>
+
+<rect x="36" y="216" width="212" height="82" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="142" y="248" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">combo</text>
+<text x="142" y="270" font-size="12" fill="#475569" text-anchor="middle">지갑 · 코인 · 방향 성과</text>
+<text x="142" y="287" font-size="11" fill="#94a3b8" text-anchor="middle">롱·숏 별도 순위 집계</text>
+
+<!-- Center: copy_cycle (Single Blue Accent) -->
+<rect x="368" y="144" width="248" height="114" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6"/>
+<text x="492" y="176" font-size="15" font-weight="700" fill="#1e3a8a" text-anchor="middle">copy_cycle</text>
+<text x="492" y="200" font-size="12.5" font-weight="700" fill="#1e40af" text-anchor="middle">계좌별 단일 관리 거래 주기</text>
+<text x="492" y="222" font-size="11.5" fill="#475569" text-anchor="middle">최초 진입 ~ 전량 종료 1건</text>
+<text x="492" y="240" font-size="11.5" fill="#475569" text-anchor="middle">Coinone · Binance 계좌 분리</text>
+
+<!-- Connectors Left -> Center -->
+<path d="M248 122 H492 V144" fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="370" y="114" font-size="11.5" fill="#64748b" text-anchor="middle">원천 주소 대조</text>
+
+<path d="M248 257 H308 V201 H368" fill="none" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="278" y="246" font-size="11.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">1 : N</text>
+
+<!-- Connectors Center -> Right -->
+<path d="M616 201 H680 M680 112 V288 M680 112 H732 M680 201 H732 M680 288 H732" fill="none" stroke="#64748b" stroke-width="1.4"/>
+<g font-size="11" fill="#64748b" text-anchor="middle">
+  <text x="706" y="106">1 : N</text>
+  <text x="706" y="195">1 : N</text>
+  <text x="706" y="282">1 : N</text>
+</g>
+
+<!-- Right 3 Entities -->
+<rect x="734" y="78" width="270" height="68" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="754" y="105" font-size="13.5" font-weight="700" fill="#0f172a">order_intent · 거래소 체결</text>
+<text x="754" y="128" font-size="11.5" fill="#64748b">개별 주문 ID · 체결 ID 중복 반영 차단</text>
+
+<rect x="734" y="166" width="270" height="68" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="754" y="193" font-size="13.5" font-weight="700" fill="#0f172a">copy_delta_event</text>
+<text x="754" y="216" font-size="11.5" fill="#64748b">미처리 원천 수량 · 중복/모순 판별</text>
+
+<rect x="734" y="254" width="270" height="68" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="754" y="281" font-size="13.5" font-weight="700" fill="#0f172a">capital_claim</text>
+<text x="754" y="304" font-size="11.5" fill="#64748b">슬롯·여유금 예약 및 확정 사용액</text>
+
+<text x="36" y="334" font-size="12" fill="#64748b">※ 논리 관계 요약(실제 키·인덱스 생략). 거래소 API 호출 중에는 DB 트랜잭션을 열어 두지 않는다.</text>
+</svg>

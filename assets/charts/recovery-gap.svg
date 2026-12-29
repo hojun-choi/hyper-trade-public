@@ -1,9 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="332" viewBox="0 0 960 332" fill="#172335" font-family="sans-serif" font-size="18">
-<title>추가 매수와 감축 후 25초 시점의 수량 이격</title><rect width="960" height="332" fill="white"/>
-<text x="24" y="39" font-size="22" font-weight="bold">새 신호 없이 25초가 지났을 때</text><text x="24" y="73" fill="#526579" font-size="16">1초, 3초, 10초 차단에서 각각 같은 결과 · 단위 BTC</text>
-<g fill="#dae5ef"><rect x="225" y="102" width="480" height="28"/><rect x="225" y="207" width="120" height="28"/></g><g fill="#20588d"><rect x="225" y="141" width="240" height="28"/><rect x="225" y="246" width="240" height="28"/></g>
-<g font-weight="bold"><text x="24" y="142">추가 매수</text><text x="24" y="247">부분 매도</text></g>
-<g fill="#526579"><text x="155" y="123">목표</text><text x="155" y="162">보유</text><text x="155" y="228">목표</text><text x="155" y="267">보유</text></g>
-<text x="718" y="123">0.00044444</text><text x="478" y="162">0.00022222</text><text x="358" y="228">0.00011111</text><text x="478" y="267">0.00022222</text>
-<text x="831" y="162" fill="#924018">50% 부족</text><text x="831" y="267" fill="#924018">100% 초과</text>
-<text x="24" y="310" fill="#526579" font-size="16">두 실험 모두 원천 수량은 보정됐지만 모의 계좌의 보유량은 처음과 같습니다.</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="330" viewBox="0 0 1040 330" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', sans-serif" role="img" aria-labelledby="rgt rgd">
+<title id="rgt">원천 WS 단절 중 발생한 체결에 대한 정책별 보유량</title>
+<desc id="rgd">단절 중 전량 매도는 재연결 즉시 0으로 청산되고, 추가 매수와 부분 매도는 과거 체결 추격 매수를 막기 위해 ADJUST 보정만 남기고 초기 보유량을 유지한다.</desc>
+<rect x="1" y="1" width="1038" height="328" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+
+<text x="36" y="44" font-size="19" font-weight="700" fill="#0f172a">단절 중 전량 매도는 즉시 청산하고, 추가·부분 매도는 추격하지 않고 보류한다</text>
+<text x="36" y="67" font-size="13" fill="#64748b">Coinone 모의 계좌 · 1·3·10초 차단 0.2초 시점에 체결 1건 발생 (후속 신호 없음 · 25초 관측)</text>
+
+<g font-size="12" fill="#475569">
+  <rect x="758" y="54" width="12" height="12" rx="2" fill="#cbd5e1"/><text x="776" y="64">목표 수량</text>
+  <rect x="854" y="54" width="12" height="12" rx="2" fill="#1d4ed8"/><text x="872" y="64">단절 시 실제 보유량</text>
+</g>
+<line x1="36" y1="84" x2="1004" y2="84" stroke="#e2e8f0" stroke-width="1"/>
+
+<!-- Row 1: Close -->
+<rect x="36" y="92" width="968" height="62" rx="8" fill="#eff6ff"/>
+<text x="54" y="119" font-size="13.5" font-weight="700" fill="#1e3a8a">전량 매도 (종료)</text>
+<text x="54" y="138" font-size="11.5" fill="#475569">원천 0.5 → 0 BTC</text>
+<text x="234" y="128" font-size="13" font-weight="700" fill="#1d4ed8">목표 0 · 보유 0.00000000 BTC (재접속 후 ~0.20초 만에 정리)</text>
+<text x="986" y="128" font-size="12.5" font-weight="700" fill="#1d4ed8" text-anchor="end">종료 최우선</text>
+
+<!-- Row 2: Add -->
+<text x="54" y="186" font-size="13.5" font-weight="700" fill="#1e293b">추가 매수</text>
+<text x="54" y="205" font-size="11.5" fill="#64748b">원천 0.5 → 1.0 BTC</text>
+<text x="234" y="184" font-size="11.5" fill="#64748b">목표</text>
+<rect x="272" y="172" width="340" height="15" rx="3" fill="#cbd5e1"/>
+<text x="622" y="184" font-size="12" fill="#64748b">0.00044444</text>
+<text x="234" y="207" font-size="11.5" fill="#1d4ed8" font-weight="700">보유</text>
+<rect x="272" y="195" width="170" height="15" rx="3" fill="#1d4ed8"/>
+<text x="452" y="207" font-size="12" font-weight="700" fill="#1e293b">0.00022222 (초기 유지)</text>
+<text x="986" y="196" font-size="12" fill="#475569" text-anchor="end">의도된 보류 · ADJUST 적립</text>
+<line x1="36" y1="224" x2="1004" y2="224" stroke="#f1f5f9"/>
+
+<!-- Row 3: Reduce -->
+<text x="54" y="254" font-size="13.5" font-weight="700" fill="#1e293b">부분 매도</text>
+<text x="54" y="273" font-size="11.5" fill="#64748b">원천 0.5 → 0.25 BTC</text>
+<text x="234" y="252" font-size="11.5" fill="#64748b">목표</text>
+<rect x="272" y="240" width="85" height="15" rx="3" fill="#cbd5e1"/>
+<text x="367" y="252" font-size="12" fill="#64748b">0.00011111</text>
+<text x="234" y="275" font-size="11.5" fill="#1d4ed8" font-weight="700">보유</text>
+<rect x="272" y="263" width="170" height="15" rx="3" fill="#1d4ed8"/>
+<text x="452" y="275" font-size="12" font-weight="700" fill="#1e293b">0.00022222 (초기 유지)</text>
+<text x="986" y="264" font-size="12" fill="#475569" text-anchor="end">의도된 보류 · 다음 신호 합산</text>
+
+<text x="36" y="310" font-size="12" fill="#64748b">※ 단절 중 지나간 체결을 뒤늦은 시장가로 추격 주문하지 않고 보정만 남긴다. 별도 시험에서 후속 신호 유입 시 합산 주문 정상 실행.</text>
+</svg>
